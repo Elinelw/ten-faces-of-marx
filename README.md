@@ -81,9 +81,10 @@
 页面已发布到 GitHub Pages：
 
 - 在线地址：https://elinelw.github.io/ten-faces-of-marx/
+- 单文件备份（图片内嵌，可离线保存）：https://elinelw.github.io/ten-faces-of-marx/%E6%88%91%E5%BF%83%E4%B8%AD%E7%9A%84%E9%A9%AC%E5%85%8B%E6%80%9D.html
 - 仓库地址：https://github.com/Elinelw/ten-faces-of-marx
 
-如果老师那边 GitHub Pages 打开慢或打不开，可以直接把本目录下的单文件版 `我心中的马克思.html` 发过去，双击即开、断网也能看。
+如果老师那边 GitHub Pages 打开慢或打不开，可以直接把单文件版发过去，双击即开、断网也能看。
 
 ## 备注
 
