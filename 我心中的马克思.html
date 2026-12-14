@@ -235,6 +235,7 @@ body.no-scroll{overflow:hidden}
   .work__year{font-size:19px}
   .work__title{font-size:16.5px}
   .work__desc{font-size:12.6px}
+  .tl,.works,.impact{min-height:0;justify-content:flex-start}
   .concept--wide{grid-column:auto}
   .net__col--r{padding-left:0;border-left:0;margin-top:26px;padding-top:20px;border-top:1px solid rgba(26,22,18,.18)}
   .tl__track{overflow-x:auto;padding-bottom:6px}
@@ -775,20 +776,29 @@ function renderBody(s) {
   return '';
 }
 
-function selectNode(i) {
+function selectNode(i, center) {
   const s = books[currentBookIndex].slides[currentSlide];
   const n = s.nodes[i];
-  $$('.tl__node', bookBody).forEach((el, j) => el.classList.toggle('is-active', j === i));
+  const nodes = $$('.tl__node', bookBody);
+  nodes.forEach((el, j) => el.classList.toggle('is-active', j === i));
   $('#tlYear').textContent = n.y;
   $('#tlTitle').textContent = n.t;
   $('#tlDesc').textContent = n.d;
   $('#tlBg').textContent = n.bg;
   $('#tlPol').textContent = n.pol;
+  if (center && nodes[i]) {
+    const track = nodes[i].closest('.tl__track');
+    if (track && track.scrollWidth > track.clientWidth + 4) {
+      const r = nodes[i].getBoundingClientRect();
+      const tr = track.getBoundingClientRect();
+      track.scrollBy({ left: (r.left + r.width / 2) - (tr.left + tr.width / 2), behavior: 'smooth' });
+    }
+  }
 }
 
 function bindSlideEvents(s) {
   if (s.type === 'timeline') {
-    $$('.tl__node', bookBody).forEach((el, i) => el.addEventListener('click', () => selectNode(i)));
+    $$('.tl__node', bookBody).forEach((el, i) => el.addEventListener('click', () => selectNode(i, true)));
   }
 }
 
