@@ -126,11 +126,7 @@ a{color:inherit}
   radial-gradient(50% 70% at 8% 86%,rgba(201,162,75,.12),transparent 58%),
   radial-gradient(rgba(201,162,75,.11) 1px,transparent 1.35px) 0 0/13px 13px,
   #050504}
-.quotes::after{content:"";position:absolute;left:-12%;top:62%;width:124%;height:1px;background:linear-gradient(90deg,transparent,rgba(177,18,26,.8) 22%,rgba(177,18,26,.8) 78%,transparent);transform:rotate(-7deg);pointer-events:none}
-.quotes__head{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px clamp(18px,4vw,54px);border-bottom:1px solid rgba(201,162,75,.2);font-size:11px;letter-spacing:.22em;color:rgba(242,235,220,.58)}
-.quotes__mark{display:flex;align-items:center;gap:10px;color:var(--gold-soft)}
-.quotes__mark::before{content:"";display:block;width:9px;height:9px;background:var(--red)}
-.quotes__title{font-family:var(--serif);font-size:clamp(15px,1.5vw,19px);letter-spacing:.18em;color:rgba(242,235,220,.9)}
+
 .quotes__rows{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,1.8vh,20px);padding:clamp(10px,2vh,26px) 0;overflow:hidden}
 .qrow{position:relative;overflow:hidden;white-space:nowrap;line-height:1.05;user-select:none}
 .qrow__inner{display:flex;width:max-content;animation:marquee var(--dur,60s) linear infinite;will-change:transform}
@@ -241,24 +237,25 @@ a{color:inherit}
 #cardCounter{font-family:var(--latin);color:rgba(201,162,75,.75)}
 
 /* ---------- outside ---------- */
-.panel--outside{padding:0;align-items:stretch;justify-content:flex-start;overflow-y:auto;overflow-x:hidden;color:var(--paper-ink);background:
-  radial-gradient(70% 80% at 88% 6%,rgba(177,18,26,.07),transparent 60%),
-  radial-gradient(rgba(23,19,15,.085) 1px,transparent 1.35px) 0 0/18px 18px,
-  var(--paper)}
+.panel--outside{padding:0;align-items:stretch;justify-content:flex-start;overflow-y:auto;overflow-x:hidden;color:var(--cream);background:
+  radial-gradient(75% 85% at 50% 24%,rgba(177,18,26,.19),transparent 60%),
+  radial-gradient(46% 62% at 86% 86%,rgba(201,162,75,.1),transparent 64%),
+  radial-gradient(rgba(201,162,75,.09) 1px,transparent 1.35px) 0 0/16px 16px,
+  var(--black)}
 .outside{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,2.4vh,28px);width:100%;max-width:1520px;margin:0 auto;padding:clamp(18px,3vh,38px) clamp(20px,4.2vw,64px) clamp(14px,2.2vh,24px)}
-.outside__head{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(18px,4vw,60px);padding-bottom:clamp(12px,1.8vh,20px);border-bottom:1px solid rgba(23,19,15,.2)}
-.outside__kicker{margin:0 0 10px;font-family:var(--sans);font-size:clamp(10px,.9vw,12px);letter-spacing:.28em;color:var(--red)}
-.outside__title{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(58px,7.6vw,128px);line-height:.92;letter-spacing:.04em;color:#17130f}
-.outside__lede{margin:0 0 6px;font-family:var(--serif);font-size:clamp(14px,1.2vw,18px);line-height:1.9;text-align:right;color:rgba(23,19,15,.64)}
+.outside__head{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(18px,4vw,60px);padding-bottom:clamp(10px,1.5vh,16px);border-bottom:1px solid rgba(201,162,75,.22)}
+.outside__kicker{margin:0 0 8px;font-family:var(--sans);font-size:clamp(10px,.9vw,12px);letter-spacing:.28em;color:var(--gold-soft)}
+.outside__title{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(32px,3.6vw,58px);line-height:1;letter-spacing:.07em;color:var(--cream)}
+.outside__lede{margin:0 0 4px;font-family:var(--serif);font-size:clamp(14px,1.2vw,18px);line-height:1.9;text-align:right;color:rgba(242,235,220,.64)}
 .outside__shelf{position:relative;display:flex;flex-direction:column;align-items:center}
-.books{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:center;gap:clamp(16px,2.8vw,40px);width:100%;height:var(--h);--h:clamp(300px,56vh,540px);--w:calc(var(--h) * .72);--t:clamp(72px,7.2vw,112px)}
-.shelfbook{position:relative;flex:0 0 auto;width:var(--t);height:var(--h);padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;perspective:2200px;z-index:1;transform:translateX(var(--shift-x,0px));transition:transform .64s cubic-bezier(.2,.7,.2,1)}
+.books{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:center;gap:clamp(16px,2.8vw,40px);width:100%;height:var(--h);--h:clamp(300px,58vh,560px);--w:calc(var(--h) * .72);--t:clamp(72px,7.2vw,112px)}
+.shelfbook{position:relative;flex:0 0 auto;width:var(--t);height:var(--h);padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;perspective:2200px;z-index:1;transform:translateX(var(--shift-x,0px));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .shelfbook:focus-visible{outline:2px solid var(--red);outline-offset:8px}
 .books.is-busy .shelfbook{pointer-events:none}
-.book3d{position:absolute;left:50%;top:0;width:var(--w);height:var(--h);margin-left:calc(var(--w) * -.5);transform-style:preserve-3d;transform-origin:50% 50%;transform:rotateY(87deg) rotateX(-7deg);transition:transform .74s cubic-bezier(.2,.7,.2,1);pointer-events:none}
-.shelfbook:hover .book3d,.shelfbook:focus-visible .book3d{transform:rotateY(79deg) rotateX(-5deg) translateY(-8px)}
-.shelfbook.is-selected{z-index:5}
-.shelfbook.is-selected .book3d{transform:rotateY(0deg) rotateX(0deg) translateY(0)}
+.book3d{position:absolute;left:50%;top:0;width:var(--w);height:var(--h);margin-left:calc(var(--w) * -.5);transform-style:preserve-3d;transform-origin:50% 50%;transform:rotateY(86deg) rotateX(0deg);transition:transform .72s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.shelfbook:hover .book3d,.shelfbook:focus-visible .book3d{transform:rotateY(80deg) rotateX(0deg) translateY(-6px)}
+.shelfbook.is-selected{z-index:5;transition-delay:.46s}
+.shelfbook.is-selected .book3d{transform:rotateY(0deg) rotateX(0deg) translateY(0);transition-delay:.48s}
 .book3d__face{position:absolute;left:50%;top:50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
 .book3d__face--front{width:100%;height:100%;display:flex;flex-direction:column;padding:clamp(14px,1.45vw,24px);transform:translate(-50%,-50%) translateZ(calc(var(--t) / 2));box-shadow:0 22px 36px -26px rgba(0,0,0,.7)}
 .book3d__face--front::after{content:"";position:absolute;inset:10px;border:1px solid currentColor;opacity:.24;pointer-events:none}
@@ -286,9 +283,9 @@ a{color:inherit}
 .shelfbook--black .book3d__face--spine{background:linear-gradient(90deg,#060504,#181411 48%,#090706);color:var(--gold-soft)}
 .shelfbook--paper .book3d__face--spine{background:linear-gradient(90deg,#a89575,#d0bfa0 48%,#aa997b);color:#17130f}
 .shelfbook--deep .book3d__face--spine{background:linear-gradient(90deg,#280305,#4d060a 45%,#300406);color:var(--gold-soft)}
-.outside__ground{position:relative;width:100%;height:3px;margin-top:2px;background:linear-gradient(90deg,transparent,rgba(23,19,15,.5) 8%,rgba(23,19,15,.5) 92%,transparent)}
-.outside__ground::after{content:"";position:absolute;left:3%;right:3%;top:3px;height:24px;background:radial-gradient(50% 100% at 50% 0%,rgba(0,0,0,.24),transparent 72%);filter:blur(3px)}
-.outside__hint{margin:0;text-align:center;font-family:var(--sans);font-size:11px;letter-spacing:.22em;color:rgba(23,19,15,.46)}
+.outside__ground{position:relative;width:100%;height:3px;margin-top:2px;background:linear-gradient(90deg,transparent,rgba(201,162,75,.16) 6%,rgba(201,162,75,.82) 20%,rgba(224,196,140,.95) 50%,rgba(201,162,75,.82) 80%,rgba(201,162,75,.16) 94%,transparent)}
+.outside__ground::after{content:"";position:absolute;left:3%;right:3%;top:3px;height:24px;background:radial-gradient(50% 100% at 50% 0%,rgba(201,162,75,.14),transparent 72%);filter:blur(3px)}
+.outside__hint{margin:0;text-align:center;font-family:var(--sans);font-size:11px;letter-spacing:.22em;color:rgba(242,235,220,.46)}
 
 /* ---------- overlay / spread ---------- */
 .overlay{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:clamp(14px,3vh,34px) clamp(10px,3vw,32px) 82px;background:rgba(5,4,3,.9);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
@@ -484,7 +481,7 @@ a{color:inherit}
   .qi--sm{font-size:clamp(19px,6vw,30px)}
   .outside{padding:22px 20px 24px;gap:20px}
   .outside__head{flex-direction:column;align-items:flex-start;gap:12px}
-  .outside__title{font-size:clamp(64px,18vw,108px)}
+  .outside__title{font-size:clamp(34px,9vw,56px)}
   .outside__lede{text-align:left}
   .books{--h:clamp(280px,48vh,420px);--w:calc(var(--h) * .72);--t:clamp(44px,12vw,62px);gap:clamp(10px,3vw,18px)}
   .stage__halftone{width:min(100vw,690px)}
@@ -502,14 +499,14 @@ a{color:inherit}
   .quotes__rows{gap:5px;padding:12px 0}
   .quotes__foot .btn{padding:12px 18px}
   .outside{padding:18px 16px 22px;gap:18px}
-  .outside__title{font-size:clamp(60px,20vw,90px)}
+  .outside__title{font-size:clamp(36px,10vw,54px)}
   .entry__poster-frame figcaption{flex-wrap:wrap}
   .book-nav{font-size:10px;letter-spacing:.1em}
   .spread__head{font-size:9.5px;letter-spacing:.14em}
   .relgraph{min-width:340px}
 }
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;transition-duration:.001ms!important}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;transition-duration:.001ms!important;transition-delay:0s!important}
   .qrow__inner{animation:none!important}
   .qrow{overflow-x:auto}
 }
@@ -547,11 +544,6 @@ a{color:inherit}
 
 <!-- ============ 引文过渡页 ============ -->
 <section class="quotes" id="quotes" aria-label="引文" hidden>
-  <header class="quotes__head">
-    <span class="quotes__mark">引文</span>
-    <span class="quotes__title">马克思，以及后来者</span>
-    <span class="quotes__hint">自动流动 · 随时继续</span>
-  </header>
   <div class="quotes__rows" id="quotesRows"></div>
   <footer class="quotes__foot">
     <span>1818 — 1883 · 十张画像 · 四本书</span>
@@ -907,26 +899,41 @@ const quoteRows = [
     ]
   },
   {
-    dir: 'right', dur: 82,
+    dir: 'right', dur: 78,
     items: [
       { text: '不如马克思，不是马克思主义者；等于马克思，不是马克思主义者；只有超过马克思，才是真正的马克思主义者。', lang: 'zh', size: 'sm', tone: 'cream', src: '毛泽东，1959年' },
-      { text: '对于共产党人来说，马克思就是我们的上帝。', lang: 'zh', size: 'md', tone: 'gold', src: '毛泽东' },
+      { text: '对于共产党人来说，马克思就是我们的上帝。', lang: 'zh', size: 'sm', tone: 'gold', src: '毛泽东' },
       { text: '马克思也是两只眼睛，两只手，跟我们差不多，无非是脑子里有一大堆马克思主义。', lang: 'zh', size: 'sm', tone: 'white', src: '毛泽东，1958年' }
     ]
   },
   {
-    dir: 'left', dur: 88,
+    dir: 'left', dur: 86,
     items: [
       { text: '马克思是全世界无产阶级和劳动人民的革命导师，是马克思主义的主要创始人，是马克思主义政党的缔造者和国际共产主义的开创者，是近代以来最伟大的思想家。', lang: 'zh', size: 'sm', tone: 'cream', src: '习近平，2018年' },
       { text: '马克思给我们留下的最有价值、最具影响力的精神财富，就是以他的名字命名的科学理论——马克思主义。', lang: 'zh', size: 'sm', tone: 'gold', src: '习近平，2018年' },
-      { text: '马克思至今依然被公认为“千年第一思想家”。', lang: 'zh', size: 'md', tone: 'white', src: '习近平，2018年' }
+      { text: '马克思至今依然被公认为“千年第一思想家”。', lang: 'zh', size: 'sm', tone: 'white', src: '习近平，2018年' }
     ]
   },
   {
-    dir: 'right', dur: 78,
+    dir: 'right', dur: 80,
+    items: [
+      { text: 'Fighting was his element.', lang: 'en', size: 'sm', tone: 'outline' },
+      { text: 'Der Kampf war sein Element.', lang: 'de', size: 'sm', tone: 'cream' },
+      { text: '斗争是他的生命要素。', lang: 'zh', size: 'md', tone: 'gold', src: '恩格斯《在马克思墓前的讲话》' }
+    ]
+  },
+  {
+    dir: 'left', dur: 84,
+    items: [
+      { text: 'Die Waffe der Kritik kann allerdings die Kritik der Waffen nicht ersetzen, die materielle Gewalt muß gestürzt werden durch materielle Gewalt, allein auch die Theorie wird zur materiellen Gewalt, sobald sie die Massen ergreift.', lang: 'de', size: 'sm', tone: 'cream' },
+      { text: '批判的武器当然不能代替武器的批判，物质力量只能用物质力量来摧毁；但是理论一经掌握群众，也会变成物质力量。', lang: 'zh', size: 'md', tone: 'white', src: '《〈黑格尔法哲学批判〉导言》' }
+    ]
+  },
+  {
+    dir: 'right', dur: 82,
     items: [
       { text: 'The philosophers have only interpreted the world, in various ways; the point is to change it.', lang: 'en', size: 'lg', tone: 'white' },
-      { text: 'Die Philosophen haben die Welt nur verschieden interpretiert; es kommt aber darauf an, sie zu verändern.', lang: 'de', size: 'md', tone: 'gold' },
+      { text: 'Die Philosophen haben die Welt nur verschieden interpretiert; es kommt aber darauf an, sie zu verändern.', lang: 'de', size: 'sm', tone: 'gold' },
       { text: '哲学家们只是用不同的方式解释世界，问题在于改变世界。', lang: 'zh', size: 'lg', tone: 'cream', src: '《关于费尔巴哈的提纲》' }
     ]
   },
@@ -939,10 +946,8 @@ const quoteRows = [
     ]
   },
   {
-    dir: 'right', dur: 84,
+    dir: 'right', dur: 82,
     items: [
-      { text: 'Die Waffe der Kritik kann allerdings die Kritik der Waffen nicht ersetzen, die materielle Gewalt muß gestürzt werden durch materielle Gewalt, allein auch die Theorie wird zur materiellen Gewalt, sobald sie die Massen ergreift.', lang: 'de', size: 'sm', tone: 'cream' },
-      { text: '批判的武器当然不能代替武器的批判，物质力量只能用物质力量来摧毁；但是理论一经掌握群众，也会变成物质力量。', lang: 'zh', size: 'lg', tone: 'white', src: '《〈黑格尔法哲学批判〉导言》' },
       { text: 'Es gibt keine Landstraße für die Wissenschaft, und nur diejenigen haben Aussicht, ihre lichten Höhen zu erreichen, die die Mühe nicht scheuen, ihre steilen Pfade zu erklimmen.', lang: 'de', size: 'sm', tone: 'gold' },
       { text: '在科学上没有平坦的大道，只有不畏劳苦沿着陡峭山路攀登的人，才有希望达到光辉的顶点。', lang: 'zh', size: 'md', tone: 'cream', src: '《资本论》第一卷' }
     ]
@@ -951,23 +956,25 @@ const quoteRows = [
     dir: 'left', dur: 76,
     items: [
       { text: 'Je größer also dieses Produkt, je weniger ist er selbst. Die Entäußrung des Arbeiters in seinem Produkt hat die Bedeutung…', lang: 'de', size: 'sm', tone: 'gold' },
-      { text: '工人生产的产品越多，他自身越贫乏；工人在其产品中的外化，意味着……', lang: 'zh', size: 'md', tone: 'white', src: '《1844年经济学哲学手稿》' },
-      { text: 'On the 14th of March, at a quarter to three in the afternoon, the greatest living thinker ceased to think.', lang: 'en', size: 'md', tone: 'cream' },
+      { text: '工人生产的产品越多，他自身越贫乏；工人在其产品中的外化，意味着……', lang: 'zh', size: 'md', tone: 'white', src: '《1844年经济学哲学手稿》' }
+    ]
+  },
+  {
+    dir: 'right', dur: 78,
+    items: [
+      { text: 'On the 14th of March, at a quarter to three in the afternoon, the greatest living thinker ceased to think.', lang: 'en', size: 'sm', tone: 'cream' },
       { text: '3月14日下午两点三刻，当代最伟大的思想家停止思想了。', lang: 'zh', size: 'sm', tone: 'gold', src: '恩格斯《在马克思墓前的讲话》' }
     ]
   },
   {
-    dir: 'right', dur: 86,
+    dir: 'left', dur: 76,
     items: [
-      { text: 'Fighting was his element.', lang: 'en', size: 'sm', tone: 'outline' },
-      { text: 'Der Kampf war sein Element.', lang: 'de', size: 'sm', tone: 'cream' },
-      { text: '斗争是他的生命要素。', lang: 'zh', size: 'sm', tone: 'gold', src: '恩格斯《在马克思墓前的讲话》' },
-      { text: 'Just as Darwin discovered the law of development of organic nature, so Marx discovered the law of development of human history.', lang: 'en', size: 'md', tone: 'white' },
+      { text: 'Just as Darwin discovered the law of development of organic nature, so Marx discovered the law of development of human history.', lang: 'en', size: 'sm', tone: 'white' },
       { text: '正像达尔文发现有机界的发展规律一样，马克思发现了人类历史的发展规律。', lang: 'zh', size: 'sm', tone: 'cream', src: '恩格斯《在马克思墓前的讲话》' }
     ]
   },
   {
-    dir: 'left', dur: 72,
+    dir: 'right', dur: 74,
     items: [
       { text: 'He may have had many opponents, but not one personal enemy.', lang: 'en', size: 'sm', tone: 'gold' },
       { text: '他可能有过许多敌人，但未必有一个私敌。', lang: 'zh', size: 'sm', tone: 'cream', src: '恩格斯《在马克思墓前的讲话》' },
@@ -1674,7 +1681,7 @@ function revealBook(bi, si = 0, opts = {}) {
   const thickness = selected.offsetWidth;
   const gapVal = parseFloat(getComputedStyle(booksBox).columnGap);
   const gap = Number.isFinite(gapVal) ? gapVal : 0;
-  const sideDistance = coverW / 2 + thickness / 2 + Math.max(18, gap * .6);
+  const sideDistance = coverW / 2 + thickness / 2 + Math.max(48, gap * 1.2);
   items.forEach(el => {
     el.classList.remove('is-selected');
     el.style.removeProperty('--shift-x');
@@ -1691,7 +1698,7 @@ function revealBook(bi, si = 0, opts = {}) {
   shelfBusy = true;
   booksBox.classList.add('is-busy');
   try { selected.focus({ preventScroll: true }); } catch (e) {}
-  const delay = reduceMotion ? 0 : 1250;
+  const delay = reduceMotion ? 0 : 1500;
   bookRevealTimer = window.setTimeout(() => {
     bookRevealTimer = null;
     if (closing) { resetShelf(); return; }
