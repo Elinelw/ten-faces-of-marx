@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0908">
+<title>我心中的马克思</title>
+<meta name="description" content="十张画像，四本书：一个可以被反复贴标签、却始终不能被标签收拢的马克思。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0908'/%3E%3Crect x='7' y='7' width='18' height='18' fill='%23b1131b'/%3E%3C/svg%3E">
+<style>
+:root{
+  --black:#0a0908;
+  --red:#b1131b;
+  --red-deep:#7c0c11;
+  --gold:#c9a24b;
+  --gold-soft:#dcc08a;
+  --cream:#f1e9d8;
+  --paper:#f3ecdd;
+  --paper-ink:#1a1612;
+  --muted:#a79b86;
+  --serif:"Songti SC","STSong","SimSun","Source Han Serif SC","Noto Serif SC","Times New Roman",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Noto Sans SC",Arial,sans-serif;
+  --latin:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--black);color:var(--cream);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+::selection{background:var(--red);color:#fff}
+body.no-scroll{overflow:hidden}
+
+/* ---------- 入口页 ---------- */
+.entry{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;background:#000}
+.entry__bg{position:absolute;inset:0;background:#000 url("assets/hero.jpg") center/cover no-repeat}
+.entry__shade{position:absolute;inset:0;background:
+  linear-gradient(90deg, rgba(0,0,0,.88) 0%, rgba(0,0,0,.66) 34%, rgba(0,0,0,.06) 66%, rgba(0,0,0,.26) 100%),
+  linear-gradient(180deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,.8) 100%)}
+.entry__content{position:relative;z-index:2;margin:auto 0;padding:clamp(30px,6vw,92px);max-width:860px}
+.eyebrow{margin:0 0 22px;display:flex;align-items:center;gap:13px;font-size:11px;letter-spacing:.3em;color:var(--gold-soft)}
+.eyebrow::before{content:"";width:42px;height:1px;background:var(--gold)}
+.title{margin:0 0 26px;font-family:var(--serif);font-weight:600;line-height:1.05;letter-spacing:.04em;color:#fff}
+.title__small{display:block;margin-bottom:12px;font-size:clamp(18px,2.4vw,28px);font-weight:400;letter-spacing:.36em;color:var(--gold-soft)}
+.title__big{display:block;font-size:clamp(56px,9vw,124px);text-shadow:0 8px 48px rgba(0,0,0,.65)}
+.lead{max-width:640px;margin:0 0 34px;font-size:clamp(13.5px,1.15vw,16px);line-height:2.05;color:rgba(241,233,216,.86);text-align:justify}
+.start{display:inline-flex;align-items:center;gap:28px;padding:16px 28px;border:1px solid var(--red);background:var(--red);color:#fff;font-size:15px;letter-spacing:.3em;cursor:pointer;transition:background .3s,border-color .3s}
+.start span{font-size:18px;letter-spacing:0;transition:transform .3s}
+.start:hover,.start:focus-visible{background:#cc151e;border-color:#cc151e;outline:none}
+.start:hover span{transform:translateX(6px)}
+.entry__foot{position:relative;z-index:2;display:flex;justify-content:space-between;gap:20px;padding:0 clamp(30px,6vw,92px) 26px;font-size:10.5px;letter-spacing:.22em;color:rgba(241,233,216,.5)}
+.entry.is-leaving{opacity:0;transform:scale(1.012);transition:opacity .48s ease,transform .48s ease}
+.entry .eyebrow,.entry .title__small,.entry .title__big,.entry .lead,.entry .start,.entry .entry__foot{opacity:0;transform:translateY(14px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.entry .eyebrow{animation-delay:.15s}
+.entry .title__small{animation-delay:.3s}
+.entry .title__big{animation-delay:.42s}
+.entry .lead{animation-delay:.6s}
+.entry .start{animation-delay:.78s}
+.entry .entry__foot{animation-delay:.92s}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* ---------- 主页面 ---------- */
+.main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:radial-gradient(90% 55% at 50% 0%, #1a1410 0%, var(--black) 72%)}
+.topbar{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:18px clamp(18px,4vw,52px);border-bottom:1px solid rgba(201,162,75,.22);background:rgba(10,9,8,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:16px;letter-spacing:.16em;color:rgba(241,233,216,.85);white-space:nowrap}
+.brand__mark{display:block;width:11px;height:11px;background:var(--red)}
+.tabs{display:flex;justify-content:center;gap:clamp(24px,4vw,64px)}
+.tab{position:relative;border:0;background:none;padding:2px 0 0;cursor:pointer;color:rgba(241,233,216,.5);font-family:var(--serif);font-size:clamp(21px,2.1vw,28px);letter-spacing:.22em;line-height:1.1;transition:color .3s}
+.tab small{display:block;margin-top:6px;font-family:var(--sans);font-size:10px;letter-spacing:.12em;color:rgba(241,233,216,.38);transition:color .3s}
+.tab::after{content:"";position:absolute;left:50%;bottom:-4px;width:0;height:2px;background:var(--red);transform:translateX(-50%);transition:width .35s ease}
+.tab:hover{color:rgba(241,233,216,.85)}
+.tab.is-active{color:#fff}
+.tab.is-active small{color:var(--gold-soft)}
+.tab.is-active::after{width:100%}
+.topbar__meta{justify-self:end;font-family:var(--latin);font-size:12px;letter-spacing:.18em;color:rgba(201,162,75,.65);white-space:nowrap}
+.page{flex:1;display:flex;flex-direction:column;min-height:0}
+.panel{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(16px,3.2vh,40px) clamp(12px,3vw,40px) clamp(14px,2.6vh,30px);animation:panelIn .4s ease both}
+@keyframes panelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- 内景：十张画像 ---------- */
+.inside{display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2vh,22px);width:100%}
+.stage{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,30px);width:100%}
+.stage__ghost{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);font-family:var(--latin);font-size:clamp(200px,32vw,420px);line-height:1;color:rgba(201,162,75,.055);pointer-events:none;user-select:none;z-index:0}
+.nav-arrow{position:relative;z-index:2;display:grid;place-items:center;width:46px;height:46px;background:transparent;border:1px solid rgba(201,162,75,.32);color:var(--gold-soft);font-size:18px;cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+.nav-arrow:hover,.nav-arrow:focus-visible{background:var(--red);border-color:var(--red);color:#fff;outline:none}
+.card{position:relative;z-index:1;width:min(74vw,376px);aspect-ratio:3/4;perspective:1500px;cursor:pointer;outline:none;user-select:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.card:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
+.card.is-entering{animation:cardIn .38s ease both}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.card__inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.2,.75,.25,1)}
+.card.is-flipped .card__inner{transform:rotateY(180deg)}
+.card__face{position:absolute;inset:0;margin:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#0c0b0a}
+.card__front{background:#0c0b0a}
+.card__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.06) brightness(.9)}
+.card__front::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.44) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,.12) 55%,rgba(0,0,0,.86) 100%)}
+.card__front::after{content:"";position:absolute;inset:12px;z-index:3;border:1px solid rgba(241,233,216,.32);pointer-events:none}
+.card__corner{position:absolute;z-index:4;top:22px;left:24px;display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.2em;color:rgba(241,233,216,.88)}
+.card__corner i{display:block;width:7px;height:7px;background:var(--red)}
+.card__kw{position:absolute;z-index:4;top:20px;right:22px;padding:5px 9px 4px;border:1px solid rgba(201,162,75,.65);color:var(--gold-soft);font-size:11px;letter-spacing:.18em}
+.card__front-label{position:absolute;z-index:4;left:26px;right:24px;bottom:24px;display:flex;flex-direction:column;gap:4px}
+.card__idx{font-family:var(--latin);font-size:15px;letter-spacing:.12em;color:var(--gold-soft)}
+.card__name{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(34px,6vw,50px);letter-spacing:.1em;line-height:1.05;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.5)}
+.card__flip-hint{position:absolute;z-index:4;right:24px;bottom:26px;font-size:10px;letter-spacing:.16em;color:rgba(241,233,216,.6)}
+.card__back{transform:rotateY(180deg);display:flex;flex-direction:column;padding:26px 26px 24px;color:var(--cream);background:linear-gradient(150deg,#9d1119 0%,#7a0b10 58%,#5d070b 100%)}
+.card__back::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(0,0,0,.09) 0 2px,transparent 2px 12px);opacity:.55;pointer-events:none}
+.card__back::after{content:"";position:absolute;inset:12px;border:1px solid rgba(241,233,216,.22);pointer-events:none}
+.back__head{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center}
+.back__tag{padding:4px 8px 3px;border:1px solid rgba(241,233,216,.45);font-size:11px;letter-spacing:.18em;color:var(--cream)}
+.back__name{position:relative;z-index:1;margin:18px 0 10px;font-family:var(--serif);font-size:clamp(30px,5.4vw,42px);font-weight:600;letter-spacing:.14em;line-height:1.1;color:#fff}
+.back__line{position:relative;z-index:1;margin:0;font-family:var(--serif);font-size:clamp(15.5px,2.6vw,19px);line-height:1.55;color:#fff;text-align:justify}
+.back__rule{position:relative;z-index:1;width:44px;height:1px;margin:18px 0 14px;background:rgba(241,233,216,.5)}
+.back__fact{position:relative;z-index:1;margin:0;font-size:clamp(12px,2.1vw,13.5px);line-height:1.7;color:rgba(241,233,216,.86);text-align:justify}
+.back__label{display:inline-block;margin-right:8px;padding-bottom:2px;border-bottom:1px solid rgba(201,162,75,.5);font-size:10px;letter-spacing:.16em;color:var(--gold-soft);vertical-align:2px}
+.back__hint{position:absolute;z-index:1;right:26px;bottom:22px;font-size:10px;letter-spacing:.16em;color:rgba(241,233,216,.5)}
+.dots{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px}
+.dot{width:7px;height:7px;padding:0;border:0;border-radius:0;background:rgba(241,233,216,.22);cursor:pointer;transition:width .3s,background .3s}
+.dot:hover{background:rgba(241,233,216,.5)}
+.dot.is-active{width:22px;background:var(--red)}
+.inside__meta{display:flex;gap:18px;align-items:center;font-size:10.5px;letter-spacing:.18em;color:rgba(241,233,216,.45)}
+#cardCounter{font-family:var(--latin);color:rgba(201,162,75,.75)}
+
+/* ---------- 外景：四本书 ---------- */
+.outside{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.shelf{display:flex;flex-direction:column;align-items:center;width:100%;max-width:920px}
+.books{display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,1.2vw,16px);padding:0 clamp(8px,2vw,24px)}
+.spine{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;width:clamp(64px,8.6vw,104px);height:calc(clamp(280px,42vh,380px) * var(--h,1));padding:18px 0 20px;border:0;cursor:pointer;font-family:var(--serif);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;color:inherit}
+.spine::before{content:"";position:absolute;inset:8px 7px;border:1px solid currentColor;opacity:.28;pointer-events:none}
+.spine__no{position:relative;z-index:1;font-family:var(--latin);font-size:clamp(13px,1.4vw,16px);letter-spacing:.12em}
+.spine__title{position:relative;z-index:1;writing-mode:vertical-rl;text-orientation:upright;font-size:clamp(15px,1.7vw,20px);letter-spacing:.28em}
+.spine:hover,.spine:focus-visible{transform:translateY(-12px);box-shadow:0 22px 30px -16px rgba(0,0,0,.9);outline:none}
+.spine--red{background:linear-gradient(160deg,#a5121a,#7a0b10);color:var(--cream)}
+.spine--black{background:linear-gradient(160deg,#1b1714,#0d0b0a);color:var(--gold-soft);border:1px solid rgba(201,162,75,.35);border-bottom:0}
+.spine--paper{background:linear-gradient(160deg,#efe7d5,#d9cdb4);color:#1b1612}
+.spine--deep{background:linear-gradient(160deg,#5f070c,#3a0508);color:var(--gold-soft)}
+.shelf__base{position:relative;width:min(100%,800px);height:2px;margin-top:0;background:linear-gradient(90deg,rgba(201,162,75,.08),var(--gold) 14%,var(--gold-soft) 50%,var(--gold) 86%,rgba(201,162,75,.08))}
+.shelf__base::after{content:"";position:absolute;left:6%;right:6%;top:2px;height:16px;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent)}
+.shelf__hint{margin:28px 0 0;font-size:11px;letter-spacing:.2em;color:rgba(241,233,216,.5)}
+
+/* ---------- 书页浮层 ---------- */
+.overlay{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vh,34px) clamp(10px,3vw,32px);background:rgba(5,4,3,.88);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.spread{position:relative;z-index:2;display:flex;flex-direction:column;width:min(96vw,1080px);height:min(82vh,680px);overflow:hidden;background:var(--paper);color:var(--paper-ink);box-shadow:0 40px 90px -20px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.4);animation:spreadIn .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes spreadIn{from{opacity:0;transform:translateY(18px) scale(.965)}to{opacity:1;transform:none}}
+.spread__spine{position:absolute;top:0;bottom:0;left:50%;z-index:3;width:70px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(70,45,20,.10) 42%,rgba(60,35,10,.22) 50%,rgba(70,45,20,.10) 58%,transparent);pointer-events:none}
+.spread__head{position:relative;z-index:5;display:flex;justify-content:space-between;gap:20px;padding:20px 38px 0;font-family:var(--sans);font-size:10.5px;letter-spacing:.22em;color:rgba(26,22,18,.55)}
+.spread__head #bookTitle{color:var(--red);font-weight:600}
+.spread__body{position:relative;z-index:2;flex:1;min-height:0;overflow-y:auto;padding:18px 44px 10px;scrollbar-width:thin;scrollbar-color:rgba(26,22,18,.3) transparent}
+.spread__body::-webkit-scrollbar{width:6px}
+.spread__body::-webkit-scrollbar-thumb{background:rgba(26,22,18,.25)}
+.spread__foot{position:relative;z-index:5;display:flex;justify-content:center;align-items:center;gap:18px;padding:6px 20px 16px;font-family:var(--sans);font-size:11px;letter-spacing:.2em;color:rgba(26,22,18,.6)}
+.pager{width:36px;height:30px;border:1px solid rgba(26,22,18,.25);background:transparent;color:inherit;cursor:pointer;font-size:15px;transition:background .25s,border-color .25s,color .25s}
+.pager:hover,.pager:focus-visible{background:var(--red);border-color:var(--red);color:#fff;outline:none}
+.overlay__close{position:fixed;top:clamp(12px,2.2vh,24px);right:clamp(12px,2vw,24px);z-index:120;width:46px;height:46px;border:1px solid rgba(201,162,75,.5);background:rgba(10,9,8,.85);color:var(--cream);font-size:22px;line-height:1;cursor:pointer;transition:background .25s,border-color .25s}
+.overlay__close:hover,.overlay__close:focus-visible{background:var(--red);border-color:var(--red);outline:none}
+
+/* 书页正文 */
+.spread__body{font-size:13.5px;line-height:1.75}
+.spread__body p{margin:0}
+
+/* 时间轴 */
+.tl{display:flex;flex-direction:column;gap:18px;min-height:100%;justify-content:center}
+.tl__track{display:flex;padding:4px 0 0}
+.tl__node{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0;cursor:pointer;color:inherit;font-family:var(--sans);text-align:center}
+.tl__node::before{content:"";position:absolute;left:0;right:0;top:50px;height:1px;background:rgba(26,22,18,.22)}
+.tl__year{display:flex;align-items:flex-start;height:40px;font-family:var(--latin);font-size:13.5px;letter-spacing:.02em;color:rgba(26,22,18,.62);white-space:nowrap}
+.tl__node.is-active .tl__year{color:var(--red);font-weight:700}
+.tl__dot{position:relative;z-index:1;display:block;width:9px;height:9px;margin:6px 0 10px;background:var(--paper);border:1px solid rgba(26,22,18,.5);transform:rotate(45deg);transition:background .25s,border-color .25s,box-shadow .25s}
+.tl__node.is-active .tl__dot{background:var(--red);border-color:var(--red);box-shadow:0 0 0 4px rgba(177,19,27,.14)}
+.tl__label{max-width:124px;font-size:11.5px;line-height:1.45;color:rgba(26,22,18,.68)}
+.tl__node.is-active .tl__label{color:#1a1612}
+.tl__detail{display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:1px solid rgba(26,22,18,.18)}
+.tl__dhead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.tl__dyear{font-family:var(--latin);font-size:24px;color:var(--red);letter-spacing:.02em}
+.tl__dtitle{font-family:var(--serif);font-size:20px;letter-spacing:.06em}
+.tl__desc{font-size:14px;line-height:1.85;text-align:justify}
+.tl__meta{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px;margin:0;padding-top:12px;border-top:1px dashed rgba(26,22,18,.2)}
+.tl__meta dt{margin-bottom:3px;font-size:10px;letter-spacing:.18em;color:var(--red)}
+.tl__meta dd{margin:0;font-size:12.5px;line-height:1.65;color:rgba(26,22,18,.78)}
+
+/* 著作线 */
+.works{display:flex;flex-direction:column;min-height:100%;justify-content:center}
+.work{display:grid;grid-template-columns:122px 1fr;gap:28px;align-items:start;padding:15px 0;border-top:1px solid rgba(26,22,18,.18)}
+.work:first-child{border-top:0}
+.work__year{font-family:var(--latin);font-size:24px;letter-spacing:.02em;color:var(--red);line-height:1.25}
+.work__title{margin:0 0 5px;font-family:var(--serif);font-size:18px;font-weight:600;letter-spacing:.03em;line-height:1.4}
+.work__desc{font-size:13px;line-height:1.8;color:rgba(26,22,18,.82);text-align:justify}
+
+/* 概念卡 */
+.concepts{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
+.concept{display:flex;flex-direction:column;gap:7px;padding:13px 16px 14px;border:1px solid rgba(26,22,18,.16);background:rgba(255,255,255,.22)}
+.concept--wide{grid-column:1/-1}
+.concept__head{display:flex;align-items:baseline;gap:10px}
+.concept__no{font-family:var(--latin);font-size:11px;color:var(--red)}
+.concept__title{margin:0;font-family:var(--serif);font-size:18px;font-weight:600;letter-spacing:.05em}
+.concept__q,.concept__a{font-size:12.5px;line-height:1.7;color:rgba(26,22,18,.84);text-align:justify}
+.concept__q b,.concept__a b{display:block;margin-bottom:2px;font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.16em;color:var(--red)}
+
+/* 关系网 */
+.net{display:grid;grid-template-columns:1fr 1fr;gap:0 52px}
+.net__col{min-width:0}
+.net__col--r{padding-left:34px;border-left:1px solid rgba(26,22,18,.14)}
+.net__head{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:.12em;color:var(--red)}
+.net__head small{font-family:var(--sans);font-size:9.5px;font-weight:400;letter-spacing:.16em;color:rgba(26,22,18,.45)}
+.person{padding:9px 0;border-top:1px solid rgba(26,22,18,.14)}
+.person__name{margin:0;font-family:var(--serif);font-size:15.5px;font-weight:600;letter-spacing:.04em;line-height:1.4}
+.person__meta{margin-left:8px;font-family:var(--sans);font-size:10.5px;font-weight:400;letter-spacing:.02em;color:rgba(26,22,18,.55)}
+.person__about,.person__rel{margin:3px 0 0;font-size:11.8px;line-height:1.62;color:rgba(26,22,18,.82);text-align:justify}
+.person__rel b{margin-right:6px;font-family:var(--sans);font-size:10px;font-weight:400;letter-spacing:.12em;color:var(--red)}
+
+/* 后世影响 */
+.impact{display:flex;flex-direction:column;min-height:100%;justify-content:center}
+.impact__head{display:flex;align-items:baseline;gap:16px;margin:0 0 14px}
+.impact__no{font-family:var(--latin);font-size:12px;letter-spacing:.1em;color:var(--red)}
+.impact__title{margin:0;font-family:var(--serif);font-size:clamp(22px,2.8vw,30px);font-weight:600;letter-spacing:.06em;line-height:1.25}
+.impact__grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px}
+.impact__item{padding-top:10px;border-top:1px solid rgba(26,22,18,.2)}
+.impact__name{margin:0 0 5px;font-family:var(--serif);font-size:16px;font-weight:600;letter-spacing:.03em;line-height:1.35}
+.impact__text{font-size:12.5px;line-height:1.75;color:rgba(26,22,18,.82);text-align:justify}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:820px){
+  .topbar{grid-template-columns:1fr;gap:0;padding:14px 16px}
+  .brand,.topbar__meta{display:none}
+  .tabs{justify-content:center;gap:26px}
+  .tab{font-size:19px}
+  .tab small{font-size:9px}
+  .overlay{padding:0}
+  .spread{width:100vw;height:100vh;height:100dvh;max-height:none}
+  .spread__spine{display:none}
+  .spread__head{padding:16px 20px 0;padding-right:64px}
+  .spread__body{padding:14px 20px 8px}
+  .spread__foot{padding-bottom:12px}
+  .overlay__close{top:10px;right:10px;width:40px;height:40px;font-size:19px}
+  .works,.concepts,.impact__grid,.net{grid-template-columns:1fr}
+  .works{gap:0}
+  .work{grid-template-columns:86px 1fr;gap:14px;padding:14px 0}
+  .work__year{font-size:19px}
+  .work__title{font-size:16.5px}
+  .work__desc{font-size:12.6px}
+  .concept--wide{grid-column:auto}
+  .net__col--r{padding-left:0;border-left:0;margin-top:26px;padding-top:20px;border-top:1px solid rgba(26,22,18,.18)}
+  .tl__track{overflow-x:auto;padding-bottom:6px}
+  .tl__node{flex:0 0 128px}
+  .tl__meta{grid-template-columns:1fr}
+  .entry__foot{padding:0 18px 18px}
+}
+@media (max-width:640px){
+  .nav-arrow{display:none}
+  .card{width:min(78vw,360px)}
+  .inside__meta .hint{display:none}
+  .entry__content{padding:26px 22px}
+  .entry__foot{padding:0 22px 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ 入口页 ============ -->
+<div class="entry" id="entry">
+  <div class="entry__bg" role="img" aria-label="黑红金色调的海报：马克思伏案写作，背景是锤子与镰刀的几何图案"></div>
+  <div class="entry__shade"></div>
+  <div class="entry__content">
+    <p class="eyebrow">马克思主义基本原理 · 课堂论文</p>
+    <h1 class="title">
+      <span class="title__small">我心中的</span>
+      <span class="title__big">马克思</span>
+    </h1>
+    <p class="lead">我心中的马克思，不是一个能被单一标签收拢的人：十张画像，每一张都成立，合起来却仍然不是他；四本书从外面看他，看的是一套方法怎样长成世界——丰富，是因为他从不把自己交给某一个侧面；立体，是因为他的思想始终在回答真实的问题。</p>
+    <button class="start" id="startBtn">开始 <span aria-hidden="true">→</span></button>
+  </div>
+  <div class="entry__foot">
+    <span>1818 — 1883</span>
+    <span>十张画像 · 四本书</span>
+  </div>
+</div>
+
+<!-- ============ 主页面 ============ -->
+<div class="main" id="main" hidden>
+  <header class="topbar">
+    <div class="brand"><span class="brand__mark" aria-hidden="true"></span><span class="brand__text">我心中的马克思</span></div>
+    <nav class="tabs" aria-label="两个视角">
+      <button class="tab is-active" id="tab-inside" type="button" data-tab="inside" aria-pressed="true">内景<small>十张画像 · 看他本人</small></button>
+      <button class="tab" id="tab-outside" type="button" data-tab="outside" aria-pressed="false">外景<small>四本书 · 从外面看他</small></button>
+    </nav>
+    <div class="topbar__meta">1818 — 1883</div>
+  </header>
+
+  <main class="page">
+    <!-- 内景 -->
+    <section class="panel" id="panel-inside" aria-label="内景：十张画像">
+      <div class="inside">
+        <div class="stage">
+          <span class="stage__ghost" id="stageNum" aria-hidden="true">01</span>
+          <button class="nav-arrow" id="prevCard" type="button" aria-label="上一张画像">←</button>
+          <article class="card" id="card" tabindex="0" role="button" aria-pressed="false" aria-label="翻转卡片">
+            <div class="card__inner">
+              <figure class="card__face card__front">
+                <img class="card__img" id="cardImg" src="" alt="">
+                <span class="card__corner"><i aria-hidden="true"></i>内景 / <b id="cardNo">01</b></span>
+                <span class="card__kw" id="cardKw">浪漫</span>
+                <div class="card__front-label">
+                  <span class="card__idx">01</span>
+                  <h2 class="card__name" id="cardName">诗人</h2>
+                </div>
+                <span class="card__flip-hint">点击翻面</span>
+              </figure>
+              <figure class="card__face card__back">
+                <div class="back__head">
+                  <span class="card__idx">01</span>
+                  <span class="back__tag" id="backKw">浪漫</span>
+                </div>
+                <h3 class="back__name" id="backName">诗人</h3>
+                <p class="back__line" id="backLine"></p>
+                <div class="back__rule"></div>
+                <p class="back__fact"><span class="back__label">趣闻</span><span id="backFact"></span></p>
+                <span class="back__hint">点击翻回</span>
+              </figure>
+            </div>
+          </article>
+          <button class="nav-arrow" id="nextCard" type="button" aria-label="下一张画像">→</button>
+        </div>
+        <div class="dots" id="dots" aria-label="画像导航"></div>
+        <div class="inside__meta">
+          <span id="cardCounter">01 / 10</span>
+          <span class="hint">左右切换 · 点击翻面</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 外景 -->
+    <section class="panel" id="panel-outside" aria-label="外景：四本书" hidden>
+      <div class="outside">
+        <div class="shelf">
+          <div class="books" id="books"></div>
+          <div class="shelf__base" aria-hidden="true"></div>
+        </div>
+        <p class="shelf__hint">点击书脊 · 展开跨页</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ============ 书页浮层 ============ -->
+<div class="overlay" id="overlay" hidden>
+  <button class="overlay__close" id="closeBook" type="button" aria-label="关闭书页">×</button>
+  <div class="spread" id="spread" role="dialog" aria-modal="true" aria-labelledby="bookTitle">
+    <div class="spread__spine" aria-hidden="true"></div>
+    <div class="spread__head">
+      <span id="bookTitle">01 / 生平与时代</span>
+      <span id="slideLabel"></span>
+    </div>
+    <div class="spread__body" id="bookBody"></div>
+    <div class="spread__foot" id="spreadFoot">
+      <button class="pager" id="prevSlide" type="button" aria-label="上一页">←</button>
+      <span id="slideCounter">01 / 02</span>
+      <button class="pager" id="nextSlide" type="button" aria-label="下一页">→</button>
+    </div>
+  </div>
+</div>
+
+<noscript><p style="padding:24px;color:#f1e9d8">此页面需要启用 JavaScript 才能浏览。</p></noscript>
+
+<script>
+/* ============================================================
+   数据
+   ============================================================ */
+const faces = [
+  {
+    img: 'assets/faces/01-poet.jpg',
+    alt: '彩色的马克思插画肖像',
+    name: '诗人', keyword: '浪漫',
+    line: '世人记住的是《资本论》，他年轻时最先写下的，是给燕妮的诗。',
+    fact: '1837年他给父亲写信，把寄给燕妮的三大本诗自己否定了一遍——可那些诗早已寄了出去。'
+  },
+  {
+    img: 'assets/faces/02-philosopher.jpg',
+    alt: '马克思坐姿半身像，穿深色外套',
+    name: '哲学家', keyword: '改变',
+    line: '他拿到博士学位，却始终拒绝把哲学留在书斋里。',
+    fact: '1841年获得耶拿大学博士学位，论文写的是伊壁鸠鲁与德谟克利特的“原子偏斜”。'
+  },
+  {
+    img: 'assets/faces/03-reporter.jpg',
+    alt: '青年马克思坐在堆满书稿的桌前',
+    name: '记者', keyword: '现场',
+    line: '他的调查不是坐在书房里想出来的，是沿着摩泽尔河一个个村子问出来的。',
+    fact: '1843年初，他为《莱茵报》连写摩泽尔葡萄酒农的困境；同年，报纸被普鲁士当局查封。'
+  },
+  {
+    img: 'assets/faces/04-editor.jpg',
+    alt: '黑白线描的马克思头像',
+    name: '主编', keyword: '立场',
+    line: '他办报从不只为好看：最后一期，他让整份报纸用红色油墨印出来。',
+    fact: '1849年5月19日，《新莱茵报》终刊号整版用红色油墨印刷；为付编辑薪水，他连自己的钱也垫了进去。'
+  },
+  {
+    img: 'assets/faces/05-revolutionary.jpg',
+    alt: '马克思石雕像，头顶停着一只鸽子',
+    name: '革命者', keyword: '联合',
+    line: '他不指挥军队，却让一个跨国的工人组织运转了十年。',
+    fact: '1864年，他起草第一国际的成立宣言和章程；此后十年，他一直是总委员会的核心。'
+  },
+  {
+    img: 'assets/faces/06-exile.jpg',
+    alt: '马克思立在轮船甲板上，身旁放着手提箱',
+    name: '流亡者', keyword: '异乡',
+    line: '他给世界写下最著名的联合口号，自己却一生没有国籍。',
+    fact: '1874年他申请加入英国国籍，被一份警方报告挡下：“不忠于自己的国王和国家”。'
+  },
+  {
+    img: 'assets/faces/07-economist.jpg',
+    alt: '马克思站在书架前，手里摊开一本书',
+    name: '经济学家', keyword: '剩余',
+    line: '他在大英博物馆的阅览室里坐了十几年，把资本主义拆成一套可以计算的账。',
+    fact: '五十岁以后他开始学俄语，只为了直接读懂俄国的经济学文献。'
+  },
+  {
+    img: 'assets/faces/08-father.jpg',
+    alt: '像素风格的小人马克思',
+    name: '父亲', keyword: '摩尔',
+    line: '外面的人称他“导师”，家里三个女儿叫他“摩尔”。',
+    fact: '据女儿爱琳娜回忆，他给她编过一个叫“汉斯·勒克尔”的魔法师故事，边编边讲，是她最爱听的。'
+  },
+  {
+    img: 'assets/faces/09-chessplayer.jpg',
+    alt: '素色纸面上的马克思水墨剪影',
+    name: '棋手', keyword: '对弈',
+    line: '他在信里谈革命，在棋盘上却同样不肯认输。',
+    fact: '据李卜克内西回忆，他连输两局后仍不肯放朋友走，最后是燕妮出来叫停了这场“棋局马拉松”。'
+  },
+  {
+    img: 'assets/faces/10-patient.jpg',
+    alt: '高反差黑白特写中的马克思',
+    name: '病人', keyword: '身体',
+    line: '《资本论》写得最猛的几年，他常常连椅子都坐不住。',
+    fact: '1866年痈疮发作，他只能站着或躺着写作，在给恩格斯的信里一再抱怨。'
+  }
+];
+
+const books = [
+  {
+    id: '01', title: '生平与时代', spineClass: 'red', h: '1',
+    slides: [
+      {
+        label: '1818 — 1848', type: 'timeline',
+        nodes: [
+          { y: '1818', t: '生于特里尔', d: '生于特里尔律师家庭，家境宽裕，少年时代看不出后来“流亡者”的影子。', bg: '普鲁士尚在维也纳体系之下', pol: '无' },
+          { y: '1835—1841', t: '波恩与柏林', d: '波恩时期喝酒、决斗、关禁闭；转柏林后转向青年黑格尔派，博士论文写的是伊壁鸠鲁。', bg: '普鲁士书报检查趋紧', pol: '无' },
+          { y: '1842—1843', t: '《莱茵报》与婚姻', d: '任《莱茵报》主编，因批评书报检查被查封；与燕妮结婚——她贵族出身，大他四岁，两人秘密订婚七年才成婚。', bg: '西里西亚织工起义，社会问题浮出水面', pol: '无' },
+          { y: '1844', t: '巴黎 · 与恩格斯', d: '巴黎，与恩格斯十天长谈；写《1844年手稿》，同时被法国驱逐的阴影已经开始。', bg: '法国工人运动兴起', pol: '无' },
+          { y: '1845—1847', t: '布鲁塞尔 · 无国籍', d: '1845年放弃普鲁士国籍，此后终身无国籍；辗转布鲁塞尔；《德意志意识形态》写成却找不到出版社，手稿被老鼠啃过。', bg: '欧洲农业歉收，革命前夜', pol: '共产主义者同盟建立，受委托起草纲领' },
+          { y: '1848', t: '《共产党宣言》', d: '《共产党宣言》在同盟一再催稿的压力下定稿；回科隆办《新莱茵报》，自己垫钱付编辑薪水。', bg: '二月革命、三月革命', pol: '同盟公开活动，马克思任主编' }
+        ]
+      },
+      {
+        label: '1849 — 1883', type: 'timeline',
+        nodes: [
+          { y: '1849—1852', t: '伦敦 · 困顿', d: '流亡伦敦。外套频繁进出当铺，冬天没有外套就出不了门；此后几年，四个孩子先后夭折。', bg: '欧洲革命退潮，路易·波拿巴政变', pol: '无' },
+          { y: '1864', t: '第一国际', d: '第一国际成立，起草几乎所有核心文件。', bg: '波兰起义，英国工人运动复苏', pol: '第一国际总委员会的灵魂人物' },
+          { y: '1867', t: '《资本论》第一卷', d: '《资本论》第一卷出版。他自己说，稿酬不够偿付写作时抽掉的雪茄钱。', bg: '北德意志邦联成立', pol: '无' },
+          { y: '1871', t: '《法兰西内战》', d: '《法兰西内战》发表，为巴黎公社辩护。', bg: '巴黎公社', pol: '巴黎公社失败后组织声援与总结' },
+          { y: '1872—1875', t: '海牙与哥达', d: '第一国际内部与巴枯宁派摊牌，海牙大会后对方被开除；《哥达纲领批判》与德国党内妥协派划清界限。', bg: '德国社会民主党合并', pol: '以“原则底线”干预政党政治' },
+          { y: '1883', t: '伦敦逝世', d: '在伦敦去世。去世时无国籍，手边是未完成的《资本论》后几卷手稿。', bg: '第二次工业革命前夜', pol: '无' }
+        ]
+      }
+    ]
+  },
+  {
+    id: '02', title: '著作与概念', spineClass: 'black', h: '0.94',
+    slides: [
+      {
+        label: '著作线 · 上', type: 'works',
+        items: [
+          { year: '1841', title: '《博士论文》', desc: '用伊壁鸠鲁的“原子偏斜”论证自我意识有偏离直线的自由——这是青年马克思第一次用哲学表达“不服从”。' },
+          { year: '1843—44', title: '《〈黑格尔法哲学批判〉导言》', desc: '黑格尔说国家是理性的化身，马克思反问：那为什么现实中的国家站在穷人一边？答案指向“无产阶级”这个承担解放的肉身。' },
+          { year: '1844', title: '《1844年经济学哲学手稿》', desc: '在巴黎读经济学时写下的笔记，核心追问是：人为什么在自己的产品面前变得无力。“异化劳动”在这里第一次成为哲学概念。' },
+          { year: '1845—46', title: '《关于费尔巴哈的提纲》《德意志意识形态》', desc: '十一条提纲的最后一条是“哲学家们只是用不同的方式解释世界，问题在于改变世界”；《形态》把“实践”确立为新世界观的地基，但写成后长期找不到出版社，手稿被老鼠啃噬。' }
+        ]
+      },
+      {
+        label: '著作线 · 下', type: 'works',
+        items: [
+          { year: '1848', title: '《共产党宣言》', desc: '恩格斯先写了一稿问答体，越写越长，最后交给马克思重写；同盟中央发信催稿，再不交稿大会就要告吹。定稿在布鲁塞尔的隆冬夜里完成，后来成为世界上发行量最大的政治文本之一。' },
+          { year: '1852', title: '《路易·波拿巴的雾月十八日》', desc: '不是简单谴责政变，而是追问：一个平庸的人为什么能上台？结论是“无产阶级必须打碎旧的国家机器”，这个命题后来被列宁接了过去。' },
+          { year: '1867', title: '《资本论》第一卷', desc: '从1850年代在大英博物馆阅览室做笔记开始，前后近二十年。马克思给恩格斯的信里说自己“发狂似地通宵总结”经济学研究，“为的是在洪水之前至少把一些基本问题搞清楚”。' },
+          { year: '1875', title: '《哥达纲领批判》', desc: '德国党要合并，纲领里塞满了拉萨尔派的口号。马克思逐条批注，核心只有一句：不能用原则换选票。这份手稿生前没有发表，但它划定了“科学社会主义”和“机会主义”的分界线。' }
+        ]
+      },
+      {
+        label: '概念卡', type: 'concepts',
+        items: [
+          { title: '唯物史观', q: '社会为什么变，以及为什么有时候不变？', a: '不是“有了新思想所以社会变了”，而是旧的生产方式先运转不下去了，新思想才有条件被听见。' },
+          { title: '剩余价值', q: '利润是从交换里“低买高卖”来的吗？', a: '如果利润只来自买卖，那一个社会总利润应该为零。剩余价值回答的是：价值在生产中已经被创造出来了，只是在分配时被拿走了。' },
+          { title: '异化', q: '为什么人创造的东西会反过来支配人？', a: '你设计的流程、你写的代码、你维护的指标，最后规定了你该怎么工作、该做到什么程度，你对它失去了支配权。' },
+          { title: '意识形态', q: '为什么有些观念会显得“不用讨论”？', a: '“人天生自私”“市场永远正确”——这些被当作常识的东西，不是从天上掉下来的，是在特定关系中反复被生产出来的。' },
+          { title: '实践', q: '判断一个想法，最终看什么？', a: '不是看它逻辑上是否自洽，也不是看它是否让人感动，而是看它在改变现实的过程中是否产生了可检验的后果。' }
+        ]
+      }
+    ]
+  },
+  {
+    id: '03', title: '关系网', spineClass: 'paper', h: '1.05',
+    slides: [
+      {
+        label: '合作者 · 理论对手', type: 'network',
+        partners: [
+          { name: '恩格斯', meta: '1820—1895，德国思想家、实业家', about: '马克思最重要的合作者与资助者，被称为“第二个‘我’”。', rel: '理论对话者与生活托底者——没有恩格斯在曼彻斯特的经商收入，伦敦的马克思一家很难撑过1850年代。' },
+          { name: '燕妮·冯·威斯特华伦', meta: '1814—1881，出身普鲁士贵族家庭', about: '马克思的妻子，也是最早的思想倾听者之一。', rel: '不只是妻子——海涅到她家朗诵诗作，她的文学判断让诗人认真对待。' },
+          { name: '海涅', meta: '1797—1856，德国诗人、政论家', about: '比马克思年长二十一岁，与马克思在巴黎交往密切。', rel: '文学上的对话者——马克思从他那里学习如何让思想获得“文学的身体”，海涅则从马克思那里理解共产主义意味着什么。' },
+          { name: '李卜克内西', meta: '1826—1900，德国工人运动活动家', about: '德国社会民主工党创始人之一。', rel: '战友与学生——马克思晚年通过他和倍倍尔影响德国工人运动的走向。' },
+          { name: '倍倍尔', meta: '1840—1913，德国社会民主党领袖', about: '马克思晚年影响德国工人运动的主要通道之一。', rel: '不是遥控指挥，而是通过通信和当面争论，把马克思的方法论变成德国党内一代人的武器。' }
+        ],
+        opponents: [
+          { name: '蒲鲁东', meta: '1809—1865，法国经济学家、无政府主义创始人之一', about: '马克思在《哲学的贫困》中系统批判其改良方案。', rel: '不是“敌人”，而是“错误的方案”——蒲鲁东想保留私有制、只改良交换，马克思认为这是用小修小补回避所有制问题。' },
+          { name: '巴枯宁', meta: '1814—1876，俄国无政府主义者', about: '第一国际内部与马克思争夺领导权的主要对手。', rel: '组织路线上的摊牌——巴枯宁想在国际之内建立一个“同盟”来夺取领导权，马克思认为这是从内部瓦解工人组织的统一，冲突在1872年海牙大会上爆发。' },
+          { name: '拉萨尔', meta: '1825—1864，德国工人运动活动家，全德工人联合会创始人', about: '曾经并肩，后来分道。', rel: '路线分歧——拉萨尔把希望寄托在普鲁士国家身上，用普选和国家援助换局部改良；马克思在《哥达纲领批判》里拒绝为这种“国家社会主义”背书。' },
+          { name: '青年黑格尔派', meta: '鲍威尔等，活跃于1830—40年代，德国哲学流派', about: '马克思柏林时期最亲密的论战伙伴。', rel: '从内部清算——他们停在“自我意识”的批判里，马克思转向物质利益和现实斗争，这个转向本身就是《德意志意识形态》要清算的东西。' }
+        ]
+      }
+    ]
+  },
+  {
+    id: '04', title: '后世影响', spineClass: 'deep', h: '0.97',
+    slides: [
+      {
+        label: '政治实践', type: 'impact', no: '01', heading: '他变成了组织与革命的传统',
+        items: [
+          { title: '第一国际与第二国际', text: '马克思亲手参与的第一国际（1864—1876）把分散的工人团体拉进同一个政治空间；恩格斯指导建立的第二国际（1889—1914）在前期以马克思主义为旗帜，但在他去世后迅速陷入革命与改良的路线分裂。' },
+          { title: '列宁与十月革命', text: '第二国际瓦解后，列宁在“打碎旧国家机器”和“无产阶级专政”两个命题上重新接续马克思，把理论变成了一个国家实践。这是马克思遗产在20世纪最具重塑力的分支。' },
+          { title: '各国社会民主党与工人政党', text: '从德国社民党到北欧模式，马克思的名字始终在场，但“继承他的哪一部分”本身成了持续的政治争论：是革命的理论，还是对资本主义的批判方法？' },
+          { title: '中国化时代化的马克思主义', text: '不是把马克思的结论直接搬过来，而是强调“基本原理同中国具体实际相结合、同中华优秀传统文化相结合”。中国特色社会主义的实践，构成马克思政治遗产在当代最大规模的展开形态之一。' }
+        ]
+      },
+      {
+        label: '学术工具箱', type: 'impact', no: '02', heading: '他变成了学科内部的方法',
+        items: [
+          { title: '社会学', text: '马克思对社会学的贡献有两条主线：阶级分析（财产关系如何塑造社会分层与冲突）和异化批判（人如何被自己创造的结构所支配）。这两条线直接开启了社会分层理论、冲突理论，也影响了女性主义对再生产领域的分析。' },
+          { title: '西方马克思主义的批判传统', text: '从卢卡奇到阿尔都塞的“经典西方马克思主义”，把马克思的方法用于分析西方社会特有的问题：物化、意识形态国家机器、文化工业、消费社会。法兰克福学派把“异化”从生产领域延伸到文化和心理领域，使马克思的批判工具在发达资本主义条件下仍然锋利。' },
+          { title: '生态马克思主义与分析马克思主义', text: '20世纪70年代以后，马克思被重新组装进新的问题域：生态马克思主义从“代谢断裂”中读出生态批判的资源；分析的马克思主义用分析哲学的工具重构剥削与阶级理论。' },
+          { title: '当代理论家的“隐形引用”', text: '布迪厄的“文化再生产”、哈贝马斯的“合法性危机”、吉登斯的“结构化”，都不自称马克思主义，但都在不同程度上继承或回应了马克思提出的问题。马克思在这里不再是一个“流派”，而是一种学科内部的压力。' }
+        ]
+      },
+      {
+        label: '日常意识', type: 'impact', no: '03', heading: '他变成了公共生活中的“回归时刻”',
+        items: [
+          { title: '2008年金融危机后的《资本论》热', text: '据当时德国媒体报道，柏林卡尔-迪茨出版社的《资本论》销量在危机当年是前一年的近三倍，一度脱销六周，有数据称达到1990年的100倍；德国财政部长也公开说自己在读《资本论》，大学课堂重新把它列入书目。' },
+          { title: '“马克思回来了”作为一种公共修辞', text: '每一次资本主义的剧烈危机，媒体和书店都会重复一个句式：“马克思又回来了”。这个句式本身比销量更有意味：它说明马克思已经被固定在一种“危机诊断者”的公共角色上，平时不必在场，出事时就会被想起。' },
+          { title: '“零欧元”纸币', text: '特里尔在2018年发行的“零欧元”马克思纪念纸币，提示的是另一层日常意识：马克思的名字和头像本身已经成为一种文化符号，可以在完全不读《资本论》的情况下被消费。' }
+        ]
+      }
+    ]
+  }
+];
+
+/* ============================================================
+   工具与状态
+   ============================================================ */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const pad2 = n => String(n).padStart(2, '0');
+
+const entry = $('#entry');
+const main = $('#main');
+const card = $('#card');
+const overlay = $('#overlay');
+const bookBody = $('#bookBody');
+const dotsBox = $('#dots');
+const booksBox = $('#books');
+
+let current = 0;
+let flipped = false;
+let initialized = false;
+let activeTab = 'inside';
+let currentBookIndex = 0;
+let currentSlide = 0;
+let lastBookButton = null;
+
+/* ============================================================
+   内景：卡片
+   ============================================================ */
+faces.forEach((f, i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'dot';
+  b.setAttribute('aria-label', '第 ' + (i + 1) + ' 张：' + f.name);
+  b.title = f.name;
+  b.addEventListener('click', () => showCard(i));
+  dotsBox.appendChild(b);
+});
+
+function showCard(i, animate = true) {
+  current = ((i % faces.length) + faces.length) % faces.length;
+  const f = faces[current];
+  const no = pad2(current + 1);
+
+  $('#cardImg').src = f.img;
+  $('#cardImg').alt = f.alt;
+  $('#cardNo').textContent = no;
+  $('#cardName').textContent = f.name;
+  $('#cardKw').textContent = f.keyword;
+  $('#backKw').textContent = f.keyword;
+  $('#backName').textContent = f.name;
+  $('#backLine').textContent = f.line;
+  $('#backFact').textContent = f.fact;
+  $$('.card__idx').forEach(el => el.textContent = no);
+  $('#stageNum').textContent = no;
+  $('#cardCounter').textContent = no + ' / ' + pad2(faces.length);
+  $$('.dot').forEach((d, j) => d.classList.toggle('is-active', j === current));
+
+  card.classList.remove('is-flipped');
+  card.setAttribute('aria-pressed', 'false');
+  flipped = false;
+
+  if (animate) {
+    card.classList.remove('is-entering');
+    void card.offsetWidth;
+    card.classList.add('is-entering');
+    window.setTimeout(() => card.classList.remove('is-entering'), 420);
+  }
+  updateHash();
+}
+
+function toggleFlip() {
+  flipped = !flipped;
+  card.classList.toggle('is-flipped', flipped);
+  card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+  updateHash();
+}
+
+card.addEventListener('click', () => {
+  if (suppressClick) { suppressClick = false; return; }
+  toggleFlip();
+});
+card.addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    toggleFlip();
+  }
+});
+
+let dragStartX = null;
+let dragging = false;
+let moved = false;
+let suppressClick = false;
+
+card.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  dragging = true;
+  dragStartX = e.clientX;
+  moved = false;
+  suppressClick = false;
+});
+window.addEventListener('pointermove', e => {
+  if (!dragging) return;
+  if (Math.abs(e.clientX - dragStartX) > 10) moved = true;
+});
+window.addEventListener('pointerup', e => {
+  if (!dragging) return;
+  dragging = false;
+  const dx = e.clientX - dragStartX;
+  if (moved) {
+    suppressClick = true;
+    window.setTimeout(() => { suppressClick = false; }, 80);
+  }
+  if (Math.abs(dx) > 55) showCard(current + (dx < 0 ? 1 : -1));
+  dragStartX = null;
+  moved = false;
+});
+window.addEventListener('pointercancel', () => {
+  dragging = false;
+  dragStartX = null;
+  moved = false;
+});
+card.addEventListener('dragstart', e => e.preventDefault());
+
+$('#prevCard').addEventListener('click', () => showCard(current - 1));
+$('#nextCard').addEventListener('click', () => showCard(current + 1));
+
+/* ============================================================
+   标签切换
+   ============================================================ */
+function setTab(tab) {
+  activeTab = tab;
+  $$('.tab').forEach(b => {
+    const on = b.dataset.tab === tab;
+    b.classList.toggle('is-active', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  $('#panel-inside').hidden = tab !== 'inside';
+  $('#panel-outside').hidden = tab !== 'outside';
+  updateHash();
+}
+$$('.tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+
+/* ============================================================
+   外景：书架
+   ============================================================ */
+books.forEach((b, bi) => {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'spine spine--' + b.spineClass;
+  btn.style.setProperty('--h', b.h);
+  btn.setAttribute('aria-label', '展开第 ' + (bi + 1) + ' 本书：' + b.title);
+  btn.innerHTML = '<span class="spine__no">' + b.id + '</span><span class="spine__title">' + b.title + '</span>';
+  btn.addEventListener('click', () => openBook(bi, 0));
+  booksBox.appendChild(btn);
+});
+
+/* ============================================================
+   书页浮层
+   ============================================================ */
+function renderPerson(p) {
+  return '<article class="person">' +
+    '<h3 class="person__name">' + p.name + '<span class="person__meta">' + p.meta + '</span></h3>' +
+    '<p class="person__about">' + p.about + '</p>' +
+    '<p class="person__rel"><b>关系</b>' + p.rel + '</p>' +
+    '</article>';
+}
+
+function renderBody(s) {
+  if (s.type === 'timeline') {
+    const n = s.nodes[0];
+    return '<div class="tl">' +
+      '<div class="tl__track">' +
+      s.nodes.map((node, i) =>
+        '<button type="button" class="tl__node' + (i === 0 ? ' is-active' : '') + '" data-i="' + i + '">' +
+          '<span class="tl__year">' + node.y + '</span>' +
+          '<span class="tl__dot"></span>' +
+          '<span class="tl__label">' + node.t + '</span>' +
+        '</button>'
+      ).join('') +
+      '</div>' +
+      '<div class="tl__detail">' +
+        '<div class="tl__dhead"><span class="tl__dyear" id="tlYear">' + n.y + '</span><span class="tl__dtitle" id="tlTitle">' + n.t + '</span></div>' +
+        '<p class="tl__desc" id="tlDesc">' + n.d + '</p>' +
+        '<dl class="tl__meta">' +
+          '<div><dt>同年背景</dt><dd id="tlBg">' + n.bg + '</dd></div>' +
+          '<div><dt>政治实践</dt><dd id="tlPol">' + n.pol + '</dd></div>' +
+        '</dl>' +
+      '</div>' +
+    '</div>';
+  }
+  if (s.type === 'works') {
+    return '<div class="works">' + s.items.map(w =>
+      '<article class="work">' +
+        '<div class="work__year">' + w.year + '</div>' +
+        '<div class="work__body"><h3 class="work__title">' + w.title + '</h3><p class="work__desc">' + w.desc + '</p></div>' +
+      '</article>'
+    ).join('') + '</div>';
+  }
+  if (s.type === 'concepts') {
+    return '<div class="concepts">' + s.items.map((c, i) =>
+      '<article class="concept' + (i === s.items.length - 1 && s.items.length % 2 === 1 ? ' concept--wide' : '') + '">' +
+        '<div class="concept__head"><span class="concept__no">' + pad2(i + 1) + '</span><h3 class="concept__title">' + c.title + '</h3></div>' +
+        '<p class="concept__q"><b>它在回答什么问题</b>' + c.q + '</p>' +
+        '<p class="concept__a"><b>生活入口</b>' + c.a + '</p>' +
+      '</article>'
+    ).join('') + '</div>';
+  }
+  if (s.type === 'network') {
+    return '<div class="net">' +
+      '<section class="net__col"><h3 class="net__head">合作者与伙伴 <small>PARTNERS</small></h3>' + s.partners.map(renderPerson).join('') + '</section>' +
+      '<section class="net__col net__col--r"><h3 class="net__head">理论对手 <small>RIVALS</small></h3>' + s.opponents.map(renderPerson).join('') + '</section>' +
+    '</div>';
+  }
+  if (s.type === 'impact') {
+    return '<div class="impact">' +
+      '<div class="impact__head"><span class="impact__no">' + (s.no || '') + '</span><h2 class="impact__title">' + s.heading + '</h2></div>' +
+      '<div class="impact__grid">' + s.items.map(it =>
+        '<article class="impact__item"><h3 class="impact__name">' + it.title + '</h3><p class="impact__text">' + it.text + '</p></article>'
+      ).join('') + '</div>' +
+    '</div>';
+  }
+  return '';
+}
+
+function selectNode(i) {
+  const s = books[currentBookIndex].slides[currentSlide];
+  const n = s.nodes[i];
+  $$('.tl__node', bookBody).forEach((el, j) => el.classList.toggle('is-active', j === i));
+  $('#tlYear').textContent = n.y;
+  $('#tlTitle').textContent = n.t;
+  $('#tlDesc').textContent = n.d;
+  $('#tlBg').textContent = n.bg;
+  $('#tlPol').textContent = n.pol;
+}
+
+function bindSlideEvents(s) {
+  if (s.type === 'timeline') {
+    $$('.tl__node', bookBody).forEach((el, i) => el.addEventListener('click', () => selectNode(i)));
+  }
+}
+
+function renderSlide() {
+  const b = books[currentBookIndex];
+  const s = b.slides[currentSlide];
+  $('#bookTitle').textContent = b.id + ' / ' + b.title;
+  $('#slideLabel').textContent = s.label || '';
+  bookBody.innerHTML = renderBody(s);
+  bookBody.scrollTop = 0;
+  const total = b.slides.length;
+  $('#slideCounter').textContent = pad2(currentSlide + 1) + ' / ' + pad2(total);
+  $('#spreadFoot').hidden = total < 2;
+  bindSlideEvents(s);
+  updateHash();
+}
+
+function openBook(bi, si = 0) {
+  lastBookButton = document.activeElement;
+  currentBookIndex = bi;
+  currentSlide = Math.max(0, Math.min(si, books[bi].slides.length - 1));
+  overlay.hidden = false;
+  document.body.classList.add('no-scroll');
+  renderSlide();
+  window.setTimeout(() => { try { $('#closeBook').focus(); } catch (e) {} }, 40);
+  updateHash();
+}
+
+function closeBook() {
+  if (overlay.hidden) return;
+  overlay.hidden = true;
+  document.body.classList.remove('no-scroll');
+  if (lastBookButton && lastBookButton.focus) lastBookButton.focus();
+  updateHash();
+}
+
+function goSlide(delta) {
+  const total = books[currentBookIndex].slides.length;
+  currentSlide = ((currentSlide + delta) % total + total) % total;
+  renderSlide();
+}
+
+$('#closeBook').addEventListener('click', closeBook);
+$('#prevSlide').addEventListener('click', () => goSlide(-1));
+$('#nextSlide').addEventListener('click', () => goSlide(1));
+overlay.addEventListener('click', e => { if (e.target === overlay) closeBook(); });
+
+/* ============================================================
+   入口、键盘、深链
+   ============================================================ */
+$('#startBtn').addEventListener('click', () => {
+  entry.classList.add('is-leaving');
+  window.setTimeout(() => {
+    entry.hidden = true;
+    main.hidden = false;
+    window.scrollTo(0, 0);
+    updateHash();
+  }, 480);
+});
+
+document.addEventListener('keydown', e => {
+  if (!overlay.hidden) {
+    if (e.key === 'Escape') { e.preventDefault(); closeBook(); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); goSlide(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); goSlide(-1); }
+    return;
+  }
+  if (entry.hidden && activeTab === 'inside') {
+    if (e.key === 'ArrowRight') { e.preventDefault(); showCard(current + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); showCard(current - 1); }
+  }
+});
+
+function updateHash() {
+  if (!initialized) return;
+  let h = '';
+  if (!overlay.hidden) {
+    h = 'book=' + books[currentBookIndex].id + '&p=' + (currentSlide + 1);
+  } else if (!main.hidden) {
+    if (activeTab === 'outside') h = 'outside';
+    else h = 'card=' + (current + 1) + (flipped ? '&flip=1' : '');
+  }
+  try { history.replaceState(null, '', '#' + h); } catch (e) {}
+}
+
+function enterMain() {
+  entry.hidden = true;
+  main.hidden = false;
+  window.scrollTo(0, 0);
+}
+
+function readHash() {
+  const raw = location.hash.replace(/^#/, '');
+  if (!raw) return;
+  const p = new URLSearchParams(raw);
+  if (p.has('book')) {
+    enterMain();
+    setTab('outside');
+    const bi = books.findIndex(b => b.id === p.get('book'));
+    if (bi >= 0) {
+      openBook(bi, (parseInt(p.get('p'), 10) || 1) - 1);
+    }
+  } else if (p.has('card')) {
+    enterMain();
+    setTab('inside');
+    showCard((parseInt(p.get('card'), 10) || 1) - 1, false);
+    if (p.get('flip') === '1') toggleFlip();
+  } else if (raw === 'outside') {
+    enterMain();
+    setTab('outside');
+  } else if (raw === 'inside') {
+    enterMain();
+    setTab('inside');
+  }
+}
+
+/* 初始化 */
+showCard(0, false);
+readHash();
+initialized = true;
+updateHash();
+</script>
+</body>
+</html>
