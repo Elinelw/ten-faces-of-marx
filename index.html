@@ -105,7 +105,9 @@ a{color:inherit}
 .entry{position:relative;display:flex;align-items:center;justify-content:center;min-height:100vh;min-height:100dvh;overflow:hidden;background:
   radial-gradient(60% 80% at 18% 48%,rgba(177,18,26,.14),transparent 62%),
   #050504}
-.entry__stage{position:relative;flex:0 0 auto;width:100vw;height:100vh;height:100dvh}
+.entry__ambient{position:absolute;inset:-5%;z-index:0;pointer-events:none;background:url('assets/marx-hero-ambient.jpg') center/cover no-repeat;filter:blur(14px) saturate(1.12);opacity:.5;-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 52%,rgba(0,0,0,.72) 72%,rgba(0,0,0,.45) 100%);mask-image:linear-gradient(90deg,#000 0%,#000 52%,rgba(0,0,0,.72) 72%,rgba(0,0,0,.45) 100%);transform:scale(1.05);animation:entryAmbient 22s ease-in-out infinite alternate}
+@keyframes entryAmbient{from{transform:scale(1.05) translate3d(0,0,0)}to{transform:scale(1.11) translate3d(-1.2%,-1%,0)}}
+.entry__stage{position:relative;z-index:1;flex:0 0 auto;width:100vw;height:100vh;height:100dvh}
 .entry__art{display:block;width:100%;height:100%;object-fit:fill;filter:saturate(1.04) contrast(1.02)}
 .entry__topcopy{position:absolute;z-index:2;top:5%;right:2.4%;width:27.5%;text-align:right}
 .entry__bottomcopy{position:absolute;z-index:2;right:2.4%;bottom:7%;width:27.5%;text-align:right}
@@ -364,6 +366,7 @@ a{color:inherit}
 .tl__meta dd{margin:0;font-size:12.8px;line-height:1.7;color:rgba(23,19,15,.78)}
 
 /* works */
+.para{display:block;text-indent:2em}
 .works{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--gutter);min-height:100%}
 .works__page{display:flex;flex-direction:column;min-width:0}
 .work{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:16px 0;border-top:1px solid rgba(23,19,15,.18)}
@@ -430,6 +433,9 @@ a{color:inherit}
 .person__meta{font-family:var(--sans);font-size:10.5px;letter-spacing:.02em;color:rgba(23,19,15,.55)}
 .person__about,.person__rel{margin:3px 0 0;font-size:11.9px;line-height:1.62;color:rgba(23,19,15,.82);text-align:justify}
 .person__rel b{margin-right:6px;font-family:var(--sans);font-size:10px;font-weight:400;letter-spacing:.12em;color:var(--red)}
+.person--relation{padding:7px 0 8px}
+.person--relation .person__rel{margin-top:2px;font-size:11.6px;line-height:1.62}
+.person--relation .person__rel b{display:block;margin:0 0 2px}
 .person__foot{padding-top:5px}
 
 /* network graph */
@@ -483,6 +489,7 @@ a{color:inherit}
 }
 @media (max-width:900px){
   .entry{display:block;min-height:0;overflow:visible}
+  .entry__ambient{inset:0;transform:none;animation:none;opacity:.36}
   .entry__stage{width:100%;max-width:none;height:auto;aspect-ratio:auto;display:flex;flex-direction:column;align-items:stretch}
   .entry__art{order:1;width:100%;height:auto;max-width:100vw;object-fit:contain}
   .entry__topcopy{position:static;order:2;width:100%;padding:22px 20px 0;text-align:right}
@@ -555,6 +562,7 @@ a{color:inherit}
 @media (max-width:900px){
   .feature__ghost{display:none}
 }
+.work__desc p,.tl__desc,.concept__body,.feature__lead,.concept-section__lead,.rel-detail__about,.impact__text,.back__event p,.tl__meta dd{text-indent:2em}
 @media (max-height:800px) and (min-width:901px){
   .work__title{font-size:20px}
   .work__sub{font-size:13px}
@@ -575,6 +583,7 @@ a{color:inherit}
 <body>
 <!-- ============ 入口页 ============ -->
 <section class="entry" id="entry" aria-label="入口">
+  <div class="entry__ambient" aria-hidden="true"></div>
   <div class="entry__stage">
     <img class="entry__art" src="assets/marx-hero.png" alt="红黑金配色的马克思伏案写作插画，黑色背景已去掉，画面完整包含 Workers of the World, Unite!">
     <div class="entry__topcopy">
@@ -701,6 +710,10 @@ a{color:inherit}
       <span id="bookTitle">01 / 生平与时代</span>
       <span class="spread__tools">
         <span id="slideLabel"></span>
+        <span class="seg" id="netToggle" hidden>
+          <button type="button" data-view="graph">图</button>
+          <button type="button" data-view="list">文</button>
+        </span>
       </span>
     </div>
     <div class="spread__body" id="bookBody"></div>
@@ -1188,6 +1201,7 @@ const books = [
             "meta": "1820—1895，德国思想家、马克思主义创始人之一",
             "about": "出身于普鲁士莱茵省巴门的纺织厂主家庭，却“毅然走上了革命道路”。1844年与马克思在巴黎十天长谈后，开始了长达四十年的合作。马克思在1860年的一封信中明确写道：“恩格斯，您应当把他看作是我的第二个‘我’”。这种关系有双重性质：理论上是对话者，生活上是托底者——恩格斯在曼彻斯特经商期间持续资助马克思一家，使伦敦的贫困不至于中断《资本论》的写作。马克思逝世后，他放下自己钟爱的《自然辩证法》，用生命最后十二年整理出版《资本论》后两卷。他自谦为“第二小提琴手”，但列宁的评价是：不研读恩格斯的全部著作，就不可能理解马克思主义。",
             "bio": "出身于普鲁士莱茵省巴门的纺织厂主家庭，却“毅然走上了革命道路”。1844年与马克思在巴黎十天长谈后，开始了长达四十年的合作。马克思在1860年的一封信中明确写道：“恩格斯，您应当把他看作是我的第二个‘我’”。这种关系有双重性质：理论上是对话者，生活上是托底者——恩格斯在曼彻斯特经商期间持续资助马克思一家，使伦敦的贫困不至于中断《资本论》的写作。马克思逝世后，他放下自己钟爱的《自然辩证法》，用生命最后十二年整理出版《资本论》后两卷。他自谦为“第二小提琴手”，但列宁的评价是：不研读恩格斯的全部著作，就不可能理解马克思主义。",
+            "rel": "理论对话者与生活托底者——没有恩格斯在曼彻斯特的经商收入，伦敦的马克思一家很难撑过1850年代。",
             "group": "合作者"
           },
           {
@@ -1195,6 +1209,7 @@ const books = [
             "meta": "1814—1881，马克思的妻子、忠实朋友和助手",
             "about": "出身于普鲁士贵族门第，父亲是特里尔行政区首席顾问、政府枢密顾问。她与马克思少年相识，秘密订婚七年才成婚，1843年结婚后随即一同流亡巴黎、布鲁塞尔，最终落脚伦敦。她的角色远不止“妻子”：恩格斯在墓前讲话中说，她“以高度的自觉和炽烈的热情”投身革命运动，其“睿智的批判精神、敏锐的政治嗅觉”是“公众看不到的”。她为马克思搜集资料、誊写文稿、校对清样、交涉出版，在家庭层面承担了流亡生活中最沉重的部分——四个孩子先后夭折，贫困与疾病始终在场。女儿爱琳娜后来的评价是：“没有燕妮·冯·威斯特华伦，就不会有今天的卡尔·马克思”。",
             "bio": "出身于普鲁士贵族门第，父亲是特里尔行政区首席顾问、政府枢密顾问。她与马克思少年相识，秘密订婚七年才成婚，1843年结婚后随即一同流亡巴黎、布鲁塞尔，最终落脚伦敦。她的角色远不止“妻子”：恩格斯在墓前讲话中说，她“以高度的自觉和炽烈的热情”投身革命运动，其“睿智的批判精神、敏锐的政治嗅觉”是“公众看不到的”。她为马克思搜集资料、誊写文稿、校对清样、交涉出版，在家庭层面承担了流亡生活中最沉重的部分——四个孩子先后夭折，贫困与疾病始终在场。女儿爱琳娜后来的评价是：“没有燕妮·冯·威斯特华伦，就不会有今天的卡尔·马克思”。",
+            "rel": "不只是妻子——海涅到她家朗诵诗作，她的文学判断让诗人认真对待。",
             "group": "合作者"
           },
           {
@@ -1202,6 +1217,7 @@ const books = [
             "meta": "1797—1856，德国诗人、革命民主主义者",
             "about": "德国抒情诗的重要人物，1827年以《诗歌集》奠定地位，1831年因政治迫害迁居巴黎。1843年结识马克思后，他的创作进入一个“重要时期”：政治讽刺诗集《时代诗歌》、《德国——一个冬天的童话》以及《西里西亚的纺织工人》都写于这一时期，其中《德国——一个冬天的童话》的清样是经马克思介绍给巴黎《前进报》发表的。马克思对海涅的态度很特别：他并不要求诗人“变成”理论家，而是说“诗人是些古怪的家伙，必须让他们走自己的路”。海涅不是马克思主义者，但他从马克思那里获得了理解时代的政治眼光，而马克思从他那里看到了思想如何获得“文学的身体”。",
             "bio": "德国抒情诗的重要人物，1827年以《诗歌集》奠定地位，1831年因政治迫害迁居巴黎。1843年结识马克思后，他的创作进入一个“重要时期”：政治讽刺诗集《时代诗歌》、《德国——一个冬天的童话》以及《西里西亚的纺织工人》都写于这一时期，其中《德国——一个冬天的童话》的清样是经马克思介绍给巴黎《前进报》发表的。马克思对海涅的态度很特别：他并不要求诗人“变成”理论家，而是说“诗人是些古怪的家伙，必须让他们走自己的路”。海涅不是马克思主义者，但他从马克思那里获得了理解时代的政治眼光，而马克思从他那里看到了思想如何获得“文学的身体”。",
+            "rel": "文学上的对话者——马克思从他那里学习如何让思想获得“文学的身体”，海涅则从马克思那里理解共产主义意味着什么。",
             "group": "合作者"
           },
           {
@@ -1209,6 +1225,7 @@ const books = [
             "meta": "1826—1900，德国工人运动活动家，德国社会民主党创始人之一",
             "about": "1847年大学毕业后投身工人运动，参加1848—1849年德国革命，被捕入狱八个月。1850—1862年侨居伦敦期间，在马克思和恩格斯的影响下成为社会主义者。1869年与倍倍尔共同创立德国社会民主工党（爱森纳赫派）。他与马克思的关系有一个关键节点：1875年爱森纳赫派与拉萨尔派合并时，他参与起草的哥达纲领草案在许多方面接受了拉萨尔派的错误观点，受到马克思的严厉批评——《哥达纲领批判》的直接对象就是这个草案。这层关系不是“学生顺从老师”，而是战友之间的原则争论：马克思批评的是纲领的理论退让，而非个人。",
             "bio": "1847年大学毕业后投身工人运动，参加1848—1849年德国革命，被捕入狱八个月。1850—1862年侨居伦敦期间，在马克思和恩格斯的影响下成为社会主义者。1869年与倍倍尔共同创立德国社会民主工党（爱森纳赫派）。他与马克思的关系有一个关键节点：1875年爱森纳赫派与拉萨尔派合并时，他参与起草的哥达纲领草案在许多方面接受了拉萨尔派的错误观点，受到马克思的严厉批评——《哥达纲领批判》的直接对象就是这个草案。这层关系不是“学生顺从老师”，而是战友之间的原则争论：马克思批评的是纲领的理论退让，而非个人。",
+            "rel": "战友与学生——马克思晚年通过他和倍倍尔影响德国工人运动的走向。",
             "group": "合作者"
           },
           {
@@ -1216,6 +1233,7 @@ const books = [
             "meta": "1840—1913，德国工人运动活动家，德国社会民主党领袖",
             "about": "旋工出身，幼时家贫，1860年定居莱比锡后通过李卜克内西接触到马克思和恩格斯的著作，逐渐从革命民主主义者转变为科学社会主义者。1867年当选北德意志联邦国会议员，1869年与李卜克内西共同创立爱森纳赫派。普法战争期间坚持国际主义立场，巴黎公社成立后“坚定捍卫公社的革命原则”。他后来成为德国社会民主党在帝国议会中最有影响力的代言人之一，著有《妇女和社会主义》《我的一生》。马克思和恩格斯对他的评价很高，但倍倍尔并非“执行者”——他在党内议会策略、反社会党人法时期的斗争方式等问题上有自己的判断，与马克思的关系更接近同一运动内部的不同分工：马克思提供理论批判，倍倍尔负责在德国政治现实中把它转化为组织与议会斗争。",
             "bio": "旋工出身，幼时家贫，1860年定居莱比锡后通过李卜克内西接触到马克思和恩格斯的著作，逐渐从革命民主主义者转变为科学社会主义者。1867年当选北德意志联邦国会议员，1869年与李卜克内西共同创立爱森纳赫派。普法战争期间坚持国际主义立场，巴黎公社成立后“坚定捍卫公社的革命原则”。他后来成为德国社会民主党在帝国议会中最有影响力的代言人之一，著有《妇女和社会主义》《我的一生》。马克思和恩格斯对他的评价很高，但倍倍尔并非“执行者”——他在党内议会策略、反社会党人法时期的斗争方式等问题上有自己的判断，与马克思的关系更接近同一运动内部的不同分工：马克思提供理论批判，倍倍尔负责在德国政治现实中把它转化为组织与议会斗争。",
+            "rel": "不是遥控指挥，而是通过通信和当面争论，把马克思的方法论变成德国党内一代人的武器。",
             "group": "合作者"
           }
         ],
@@ -1225,6 +1243,7 @@ const books = [
             "meta": "1809—1865，法国经济学家、无政府主义创始人之一",
             "about": "出身农民兼手工业者家庭，是社会主义传统中第一个自称“无政府主义者”的人。1840年发表《什么是财产？》，1846年出版《贫困的哲学》。马克思与蒲鲁东早年有过相互影响，但友谊在马克思写出《哲学的贫困》（1847）后彻底终结。分歧的性质不是“要不要改变社会”，而是用什么方式改变：蒲鲁东想保留私有制、只改良交换（建立“人民银行”、无息信贷），马克思认为这是用小修小补回避所有制这个根本问题。标题“哲学的贫困”本身就是对“贫困的哲学”的反转，语气是论战性的，但马克思针对的是方案，而非蒲鲁东的个人品格。",
             "bio": "出身农民兼手工业者家庭，是社会主义传统中第一个自称“无政府主义者”的人。1840年发表《什么是财产？》，1846年出版《贫困的哲学》。马克思与蒲鲁东早年有过相互影响，但友谊在马克思写出《哲学的贫困》（1847）后彻底终结。分歧的性质不是“要不要改变社会”，而是用什么方式改变：蒲鲁东想保留私有制、只改良交换（建立“人民银行”、无息信贷），马克思认为这是用小修小补回避所有制这个根本问题。标题“哲学的贫困”本身就是对“贫困的哲学”的反转，语气是论战性的，但马克思针对的是方案，而非蒲鲁东的个人品格。",
+            "rel": "不是“敌人”，而是“错误的方案”——蒲鲁东想保留私有制、只改良交换，马克思认为这是用小修小补回避所有制问题。",
             "group": "理论对手"
           },
           {
@@ -1232,6 +1251,7 @@ const books = [
             "meta": "1814—1876，俄国无政府主义者",
             "about": "出身俄国贵族地主家庭，二十岁放弃军职，辗转莫斯科、巴黎，最终成为第一国际内部与马克思争夺方向的主要对手。巴枯宁接受马克思对资本主义的分析，但在国家和组织问题上与马克思根本对立：他主张立即废除国家，反对任何形式的权威；马克思主张工人需要组织成政党、夺取政权，再以国家的形式过渡。冲突在1872年海牙大会上摊牌，巴枯宁派被开除。马克思对巴枯宁的批判不仅停留在理论层面：他曾指责巴枯宁在国际内部保持秘密组织，试图从内部夺取领导权。这层关系的性质是组织路线上的摊牌，而不仅仅是“两种无政府主义/马克思主义”的标签对立。",
             "bio": "出身俄国贵族地主家庭，二十岁放弃军职，辗转莫斯科、巴黎，最终成为第一国际内部与马克思争夺方向的主要对手。巴枯宁接受马克思对资本主义的分析，但在国家和组织问题上与马克思根本对立：他主张立即废除国家，反对任何形式的权威；马克思主张工人需要组织成政党、夺取政权，再以国家的形式过渡。冲突在1872年海牙大会上摊牌，巴枯宁派被开除。马克思对巴枯宁的批判不仅停留在理论层面：他曾指责巴枯宁在国际内部保持秘密组织，试图从内部夺取领导权。这层关系的性质是组织路线上的摊牌，而不仅仅是“两种无政府主义/马克思主义”的标签对立。",
+            "rel": "组织路线上的摊牌——巴枯宁想在国际之内建立一个“同盟”来夺取领导权，马克思认为这是从内部瓦解工人组织的统一，冲突在1872年海牙大会上爆发。",
             "group": "理论对手"
           },
           {
@@ -1239,6 +1259,7 @@ const books = [
             "meta": "1825—1864，德国工人运动活动家，全德工人联合会创始人",
             "about": "出身普鲁士布雷斯劳犹太富商家庭，在柏林大学学习哲学，一度自称“马克思的学生”。1862年抛出《工人纲领》，1863年发表《公开答复》，以“工人阶级领袖”的姿态出现。1862年7月，他与马克思在工人运动的路线和策略问题上发生根本对立，断绝关系。拉萨尔的核心方案是：依靠普鲁士国家的帮助建立生产合作社，通过普选权换取国家让步——马克思认为这是用“国家社会主义”代替阶级斗争，用局部改良置换根本变革。拉萨尔1864年在决斗中身亡，但拉萨尔主义在德国工人运动中持续存在，1875年哥达纲领中的“不折不扣的劳动所得”“公平分配”“国家帮助”等口号，正是马克思在《哥达纲领批判》中逐条清算的对象。这层关系是路线分歧，而非简单的个人恩怨。",
             "bio": "出身普鲁士布雷斯劳犹太富商家庭，在柏林大学学习哲学，一度自称“马克思的学生”。1862年抛出《工人纲领》，1863年发表《公开答复》，以“工人阶级领袖”的姿态出现。1862年7月，他与马克思在工人运动的路线和策略问题上发生根本对立，断绝关系。拉萨尔的核心方案是：依靠普鲁士国家的帮助建立生产合作社，通过普选权换取国家让步——马克思认为这是用“国家社会主义”代替阶级斗争，用局部改良置换根本变革。拉萨尔1864年在决斗中身亡，但拉萨尔主义在德国工人运动中持续存在，1875年哥达纲领中的“不折不扣的劳动所得”“公平分配”“国家帮助”等口号，正是马克思在《哥达纲领批判》中逐条清算的对象。这层关系是路线分歧，而非简单的个人恩怨。",
+            "rel": "路线分歧——拉萨尔把希望寄托在普鲁士国家身上，用普选和国家援助换局部改良；马克思在《哥达纲领批判》里拒绝为这种“国家社会主义”背书。",
             "group": "理论对手"
           },
           {
@@ -1246,6 +1267,7 @@ const books = [
             "meta": "以布鲁诺·鲍威尔为核心，1830—40年代德国哲学流派",
             "about": "鲍威尔（1809—1882）是青年黑格尔派的主要代表，也是马克思在柏林大学时期“最亲密的论战伙伴”之一。1837年马克思加入柏林的“博士俱乐部”时，鲍威尔是这个团体的思想领袖。他们曾频繁出入同一间酒馆，在激进黑格尔主义的框架下讨论宗教批判和政治批判。但分歧在1842年前后公开化：鲍威尔把历史动力归结为“自我意识”的批判，马克思则转向物质利益和现实斗争。1844年马克思与恩格斯合写《神圣家族》，1845—46年写《德意志意识形态》，系统清算鲍威尔的主观唯心主义。这层关系的性质是从内部决裂：马克思不是从一个“外部敌人”那里转向，而是从自己曾经所属的哲学阵营中挣脱出来，因此《德意志意识形态》的论战语气格外尖锐——它要清算的正是自己思想的前身。",
             "bio": "鲍威尔（1809—1882）是青年黑格尔派的主要代表，也是马克思在柏林大学时期“最亲密的论战伙伴”之一。1837年马克思加入柏林的“博士俱乐部”时，鲍威尔是这个团体的思想领袖。他们曾频繁出入同一间酒馆，在激进黑格尔主义的框架下讨论宗教批判和政治批判。但分歧在1842年前后公开化：鲍威尔把历史动力归结为“自我意识”的批判，马克思则转向物质利益和现实斗争。1844年马克思与恩格斯合写《神圣家族》，1845—46年写《德意志意识形态》，系统清算鲍威尔的主观唯心主义。这层关系的性质是从内部决裂：马克思不是从一个“外部敌人”那里转向，而是从自己曾经所属的哲学阵营中挣脱出来，因此《德意志意识形态》的论战语气格外尖锐——它要清算的正是自己思想的前身。",
+            "rel": "从内部清算——他们停在“自我意识”的批判里，马克思转向物质利益和现实斗争，这个转向本身就是《德意志意识形态》要清算的东西。",
             "group": "理论对手"
           }
         ]
@@ -1487,7 +1509,7 @@ let flipped = false;
 let activeTab = 'inside';
 let currentBook = 0;
 let currentSlide = 0;
-let networkView = 'graph';
+let networkView = isNarrow() ? 'list' : 'graph';
 let networkSelected = null;
 let pendingTarget = null;
 let bookSpineEl = null;
@@ -1863,7 +1885,7 @@ function renderConcepts(s, bid) {
     n += 1;
     const parts = [];
     if (Array.isArray(c.sections)) {
-      c.sections.forEach(sec => parts.push('<p class="concept__section"><b>' + esc(sec.label) + '</b>' + esc(sec.text) + '</p>'));
+      c.sections.forEach(sec => parts.push('<p class="concept__section"><b>' + esc(sec.label) + '</b><span class="para">' + esc(sec.text) + '</span></p>'));
     }
     if (c.body) parts.push('<p class="concept__body">' + esc(c.body) + '</p>');
     return '<article class="concept' + (Array.isArray(c.sections) ? ' concept--feature' : ' concept--essay') + (c.large ? ' concept--large' : '') + '" data-target="' + esc(c.title) + '">' +
@@ -1875,7 +1897,7 @@ function renderConcepts(s, bid) {
   };
   const lead = s.lead ? '<p class="concept-section__lead">' + esc(s.lead) + '</p>' : '';
   const closing = s.closing
-    ? '<p class="concept-section__closing">' + (s.closingLabel ? '<b>' + esc(s.closingLabel) + '</b>' : '') + esc(s.closing) + '</p>'
+    ? '<p class="concept-section__closing">' + (s.closingLabel ? '<b>' + esc(s.closingLabel) + '</b>' : '') + '<span class="para">' + esc(s.closing) + '</span></p>'
     : '';
   return '<div class="concept-section">' + lead + '<div class="concepts">' +
     pages.map(p => '<div class="concepts__page">' + p.map(cardHtml).join('') + '</div>').join('') +
@@ -1883,20 +1905,27 @@ function renderConcepts(s, bid) {
 }
 
 function renderNetwork(s, bid) {
-  return renderGraphView(s, bid);
+  if (networkView === 'graph') return renderGraphView(s, bid);
+  return '<div class="net">' +
+    '<section class="net__page"><h3 class="net__head">合作者与伙伴 <small>PARTNERS</small></h3>' + s.partners.map(p => renderRelationCard(p, bid)).join('') + '</section>' +
+    '<section class="net__page"><h3 class="net__head">理论对手 <small>RIVALS</small></h3>' + s.opponents.map(p => renderRelationCard(p, bid)).join('') + '</section>' +
+  '</div>';
+}
+
+function renderRelationCard(p, bid) {
+  return '<article class="person person--relation" data-target="' + esc(p.name) + '">' +
+    '<div class="person__head"><h3 class="person__name">' + esc(p.name) + '</h3><span class="person__meta">' + esc(p.meta) + '</span></div>' +
+    (p.rel ? '<p class="person__rel"><b>关系</b><span class="para">' + esc(p.rel) + '</span></p>' : '') +
+  '</article>';
 }
 
 function renderRelDetail(p, bid) {
   const role = p.group || '人物';
   const text = p.bio || p.about || '';
-  const rel = p.rel
-    ? '<p class="rel-detail__rel"><b>关系</b>' + esc(p.rel) + '</p>'
-    : '';
   return '<p class="rel-detail__kicker">' + esc(role) + '</p>' +
     '<h3 class="rel-detail__name">' + esc(p.name) + '</h3>' +
     '<p class="rel-detail__meta">' + esc(p.meta) + '</p>' +
     '<p class="rel-detail__about">' + esc(text) + '</p>' +
-    rel +
     '<div class="rel-detail__foot">' + faceTag(bid, p.name) + '</div>';
 }
 
@@ -1971,7 +2000,7 @@ function renderFeature(s, bid) {
   const secs = c.sections || [];
   const mid = Math.ceil(secs.length / 2);
   const section = x =>
-    '<p class="feature__section"><b>' + esc(x.label) + '</b>' + esc(x.text) + '</p>';
+    '<p class="feature__section"><b>' + esc(x.label) + '</b><span class="para">' + esc(x.text) + '</span></p>';
   const left = secs.slice(0, mid).map(section).join('');
   const right = secs.slice(mid).map(section).join('');
   return '<article class="feature" data-target="' + esc(c.title) + '">' +
@@ -2069,6 +2098,11 @@ function renderSlide() {
   }
   $('#bookTitle').textContent = b.id + ' / ' + b.title;
   $('#slideLabel').textContent = s.label || '';
+  const toggle = $('#netToggle');
+  toggle.hidden = s.type !== 'network';
+  if (s.type === 'network') {
+    $$('#netToggle button').forEach(btn => btn.classList.toggle('is-active', btn.dataset.view === networkView));
+  }
   bookBody.innerHTML = renderBody(s);
   bookBody.scrollTop = 0;
   const total = b.slides.length;
@@ -2277,10 +2311,21 @@ function goSlide(delta) {
   }
 }
 
+function setNetworkView(view) {
+  if (networkView === view) return;
+  networkView = view;
+  renderSlide();
+}
+
 $('#closeBook').addEventListener('click', () => closeBook());
 overlay.addEventListener('click', e => { if (e.target === overlay) closeBook(); });
 $('#prevSlide').addEventListener('click', () => goSlide(-1));
 $('#nextSlide').addEventListener('click', () => goSlide(1));
+$$('#netToggle button').forEach(btn => btn.addEventListener('click', e => {
+  e.stopPropagation();
+  setNetworkView(btn.dataset.view);
+}));
+
 bookBody.addEventListener('click', e => {
   const tag = e.target.closest('.face-tag');
   if (!tag) return;
@@ -2354,6 +2399,7 @@ function readHash() {
     setTab('outside');
     const bi = books.findIndex(b => b.id === p.get('book'));
     if (bi >= 0) {
+      if (p.has('view') && (p.get('view') === 'graph' || p.get('view') === 'list')) networkView = p.get('view');
       openBook(bi, (parseInt(p.get('p'), 10) || 1) - 1, { animate: false });
     }
   } else if (p.has('card')) {
